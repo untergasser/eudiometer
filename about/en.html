@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background - Eudiometer</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Language">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en" aria-current="page">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>The eudiometer</h1>
+
+    <h2>What is a eudiometer?</h2>
+    <p>
+      A <strong>eudiometer</strong> is a glass tube with a scale. It is closed at the top and
+      stands with its lower end in a liquid, in water or mercury. Gases collect at the top of the
+      tube, and the scale shows their volume. A spark between two wires at the upper end ignites
+      the gases. The change in volume tells how much gas has reacted or formed.
+    </p>
+    <p>
+      The name comes from the Greek word <i lang="grc-Latn">eúdios</i>, clear or mild: in the 18th
+      century the device was used to test how good the air is, that is, how much oxygen it
+      contains. It was invented by Marsilio Landriani. Alessandro Volta built a eudiometer with an
+      electric spark, and in 1785 Henry Cavendish used a eudiometer to determine the share of
+      oxygen in the air.
+    </p>
+
+    <h2>Hydrogen and oxygen</h2>
+    <p>
+      Hydrogen and oxygen react to form water and release energy: 2&nbsp;H₂ + O₂ → 2&nbsp;H₂O. A
+      mixture of the two gases is called <strong>oxyhydrogen</strong>. It explodes as soon as it
+      is ignited at one point. If there is too much of one gas, the excess is left over.
+    </p>
+
+    <h2>Gases react in simple ratios</h2>
+    <p>
+      Joseph Louis Gay-Lussac announced in 1808: when gases react with each other, their volumes
+      are in the ratio of small whole numbers. 2 volumes of hydrogen and 1 volume of oxygen give 2
+      volumes of steam.
+    </p>
+    <p>
+      Amedeo Avogadro explained this in 1811 with particles: equal volumes of all gases contain
+      the same number of particles at the same temperature and the same pressure
+      (<strong>Avogadro’s law</strong>). So one oxygen particle is enough for two water particles.
+      He concluded that the particles of hydrogen and oxygen are <strong>molecules</strong> of two
+      atoms, H₂ and O₂.
+    </p>
+
+    <h2>Hydrogen and chlorine</h2>
+    <p>
+      A mixture of hydrogen and chlorine is explosive, too. Light or heat is enough to make it
+      react to form hydrogen chloride: H₂ + Cl₂ → 2&nbsp;HCl. The two gases react in the ratio
+      1&nbsp;:&nbsp;1. Hydrogen chloride dissolves very well in water, at 20&nbsp;°C about
+      720&nbsp;g in one litre. The solution is called hydrochloric acid.
+    </p>
+
+    <h2>Gases and temperature</h2>
+    <p>
+      As long as the pressure stays the same, the volume of a gas grows evenly with the
+      temperature. Around 1700 Guillaume Amontons concluded from measurements with air that there
+      must be a lowest temperature. This <strong>absolute zero</strong> is at −273.15&nbsp;°C. The
+      Kelvin scale starts there. Measured in kelvin, volume and temperature are proportional to
+      each other: twice the temperature means twice the volume.
+    </p>
+
+    <h2>The apparatus</h2>
+    <p>
+      In the middle the eudiometer stands with its opening downwards in water or mercury. It holds
+      20&nbsp;ml, the scale goes up to 15&nbsp;ml. Hydrogen flows from the bottle on the left,
+      oxygen or chlorine from the one on the right. The red button with the lightning bolt ignites
+      the gases, the tap at the top lets them out of the tube. Mercury does not boil until
+      357&nbsp;°C. That is why the tube can be heated with it, up to 350&nbsp;°C. Chlorine attacks
+      mercury; you cannot choose both together.
+    </p>
+    <p>
+      The experiment runs from the beginning. “Pause” halts it; a second click on it or “Start”
+      lets it go on. “Stop” empties the tube and closes the taps; gas, liquid and temperature stay
+      as they are set. The button with the circular arrow asks first and then returns everything
+      to the start.
+    </p>
+
+    <h2>How the simulation calculates</h2>
+    <ul>
+      <li>
+        Time runs in steps of 40 milliseconds. In every step the simulation calculates what
+        happens to the bubbles, the gases in the tube and the temperature.
+      </li>
+      <li>
+        Both bottles obey the same rules. What a gas does depends only on its type: which colour
+        it has, how much hydrogen it reacts with and what is formed.
+      </li>
+      <li>
+        0.25&nbsp;ml of gas per second flow out of an open bottle. They rise in bubbles. How large
+        a bubble becomes and how it rises depends a little on chance. Only when it arrives at the
+        top does it belong to the gas in the tube. The tap at the top lets out 1&nbsp;ml per
+        second.
+      </li>
+      <li>
+        When ignited, the gases react until one of them is used up: 2 volumes of hydrogen with 1
+        volume of oxygen, or 1 volume of hydrogen with 1 volume of chlorine.
+      </li>
+      <li>
+        For each gas the simulation remembers the volume it has at 20&nbsp;°C. It calculates the
+        volume at another temperature with the factor (273 + temperature in °C) / 293.
+      </li>
+      <li>
+        Up to 100&nbsp;°C the water that has formed is liquid and does not count as gas. Above
+        that it is steam, as much as hydrogen was used up.
+      </li>
+      <li>Gas that no longer fits into the tube escapes at the bottom.</li>
+      <li>
+        The heating works like that of an oven: it switches on when it is too cold and off when it
+        is too warm. So the temperature always swings a little. It never gets colder than
+        20&nbsp;°C, because the heating cannot cool.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        Gases dissolve either not at all or completely: hydrogen, oxygen and chlorine stay in the
+        tube, hydrogen chloride disappears in the water at once. In reality some of the chlorine
+        dissolves, too.
+      </li>
+      <li>
+        Below 100&nbsp;°C the gas contains no water vapour. In reality gas above water is always
+        moist. But at 20&nbsp;°C the water vapour contributes only a little more than
+        2&nbsp;percent to the pressure.
+      </li>
+      <li>All the water evaporates or condenses at once, exactly at 100&nbsp;°C.</li>
+      <li>
+        The pressure in the tube is always the same. In reality it depends on how high the liquid
+        stands in the tube. In the laboratory the levels inside and outside are therefore made
+        equal before reading the scale.
+      </li>
+      <li>
+        The gas flows out through the tap at the top, and the liquid rises. In reality it stands
+        higher in the tube than in the basin: air would come in through the open tap, and the
+        liquid would sink. The gas would have to be sucked out.
+      </li>
+      <li>
+        Mercury does not evaporate in the simulation. In reality mercury vapour already has about
+        one tenth of the air pressure at 250&nbsp;°C, and about one third at 300&nbsp;°C. The gas
+        would then need one and a half times the space.
+      </li>
+      <li>
+        Every mixture reacts if at least 0.3&nbsp;ml of hydrogen can be used up. Real oxyhydrogen
+        only burns if it contains about 4 to 95&nbsp;percent of hydrogen.
+      </li>
+      <li>Hydrogen and chlorine only react when there is a spark. In reality light is enough.</li>
+      <li>
+        The explosion does not heat the tube. Flame and flash only show that the gases react;
+        their size is not calculated.
+      </li>
+      <li>
+        Hydrogen and oxygen are colourless. They are drawn in white so that you can see the gas in
+        the tube.
+      </li>
+      <li>
+        Working with oxyhydrogen, chlorine and hot mercury is dangerous. Mercury vapour is
+        poisonous and damages the brain, the kidneys and the lungs; chlorine is poisonous, too. In
+        the simulation nothing can happen.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax: Chemistry 2e.
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">9.2</a>
+        volume and temperature, Avogadro’s law,
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions">9.3</a>
+        volume ratios in reactions, water vapour in the gas, level of the liquid
+      </li>
+      <li>
+        R. Williams (2016): 1811: Amadeo Avogadro Enumerated the Molecular World. APS News.
+        <a href="https://aps.org/publications/apsnews/201602/physicshistory.cfm">aps.org</a>
+      </li>
+      <li>
+        Wikipedia: “Eudiometer”, history and name.
+        <a href="https://en.wikipedia.org/wiki/Eudiometer">en.wikipedia.org</a>,
+        <a href="https://de.wikipedia.org/wiki/Eudiometer">de.wikipedia.org</a> (German)
+      </li>
+      <li>
+        Wikipedia: “Gay-Lussac’s law”, section on combining volumes.
+        <a href="https://en.wikipedia.org/wiki/Gay-Lussac%27s_law">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Oxyhydrogen”, mixtures that burn.
+        <a href="https://en.wikipedia.org/wiki/Oxyhydrogen">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Chlorknallgas”, mixture of hydrogen and chlorine (German).
+        <a href="https://de.wikipedia.org/wiki/Chlorknallgas">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Chlor”, solubility and toxicity of chlorine (German).
+        <a href="https://de.wikipedia.org/wiki/Chlor">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Hydrogen chloride”, solubility.
+        <a href="https://en.wikipedia.org/wiki/Hydrogen_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Mercury (element)”, boiling point, vapour pressure and toxicity.
+        <a href="https://en.wikipedia.org/wiki/Mercury_(element)">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Mercury(II) chloride”, reaction of chlorine with mercury.
+        <a href="https://en.wikipedia.org/wiki/Mercury(II)_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Vapor pressure of water”.
+        <a href="https://en.wikipedia.org/wiki/Vapor_pressure_of_water">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Absolute zero”, history.
+        <a href="https://en.wikipedia.org/wiki/Absolute_zero">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Absoluter Nullpunkt”, value of absolute zero (German).
+        <a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">de.wikipedia.org</a>
+      </li>
+    </ul>
+
+    <h2>Thanks</h2>
+    <p>Many thanks to L. Weyrauch for the help with the conception.</p>
+
+    <footer>
+      &copy; 2020–2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../tutorial/en.html">Tutorial</a>
+      &middot; <a href="../legal/impressum.html">Legal notice</a>
+      &middot; <a href="../legal/privacy.html">Privacy</a>
+    </footer>
+
+  </main>
+</body>
+</html>

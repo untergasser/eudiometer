@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial - Eudiómetro</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="Idioma">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es" aria-current="page">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Tutorial: los gases en el eudiómetro</h1>
+    <p>
+      Este tutorial recorre la simulación en 8 pequeños experimentos: primero el aparato, después
+      la reacción del hidrógeno con el oxígeno y con el cloro, y al final la búsqueda del cero
+      absoluto. Lo mejor es medir y resolver primero los ejercicios por tu cuenta y solo después
+      abrir el resultado.
+    </p>
+    <ul>
+      <li>
+        Abre la <a href="../index.html" target="_blank">simulación</a> en una ventana propia y
+        colócala junto al tutorial, o cambia entre dos pestañas.
+      </li>
+      <li>
+        Cada experimento empieza con <strong>Restablecer</strong>, el botón con la flecha circular
+        del panel de control. Después no hay gas en el tubo y el experimento está en marcha.
+      </li>
+      <li>
+        Tus mediciones pueden diferir un poco del resultado. La escala se puede leer con una
+        precisión de unos 0,1&nbsp;ml, y no es posible introducir los gases con exactitud total.
+      </li>
+      <li>
+        Al encender los gases suena una explosión y la página se ilumina de amarillo un momento.
+        Si no estás solo en la sala, baja antes el volumen del sonido.
+      </li>
+      <li>
+        Las partes con la marca <span class="level">ampliación</span> son más difíciles. Se pueden
+        saltar.
+      </li>
+    </ul>
+
+    <nav class="contents" aria-label="Contenido">
+      <p>Parte 1: el aparato</p>
+      <ul>
+        <li><a href="#apparatus">1 El eudiómetro</a></li>
+      </ul>
+      <p>Parte 2: hidrógeno y oxígeno</p>
+      <ul>
+        <li><a href="#oxyhydrogen">2 La reacción del gas detonante</a></li>
+        <li><a href="#ratio">3 ¿En qué proporción?</a></li>
+        <li><a href="#rest">4 ¿Qué gas sobra?</a></li>
+      </ul>
+      <p>Parte 3: el agua como gas</p>
+      <ul>
+        <li><a href="#steam">5 El vapor de agua</a></li>
+        <li><a href="#particles">6 De los volúmenes a las partículas</a></li>
+      </ul>
+      <p>Parte 4: hidrógeno y cloro</p>
+      <ul>
+        <li><a href="#hydrogen-chloride">7 El cloruro de hidrógeno</a></li>
+      </ul>
+      <p>Parte 5: gases y temperatura</p>
+      <ul>
+        <li><a href="#heating">8 Calentar gases</a></li>
+        <li><a href="#absolute-zero">9 El cero absoluto</a></li>
+        <li><a href="#limits">10 Límites del modelo</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>Parte 1: el aparato</h2>
+
+    <h3 id="apparatus">1 El eudiómetro</h3>
+    <p>
+      Un <strong>eudiómetro</strong> es un tubo de vidrio con escala en el que se pueden medir y
+      encender gases. Está en una cubeta con la abertura hacia abajo y al principio está
+      completamente lleno de líquido. El gas que entra por abajo sube en burbujas, se acumula
+      arriba y empuja el líquido hacia abajo, fuera del tubo. La escala muestra cuánto gas hay en
+      el tubo.
+    </p>
+    <figure>
+      <svg viewBox="0 0 620 316" role="img" aria-label="
+        Esquema del experimento. Un tubo de vidrio está en una cubeta con agua con la abertura
+        hacia abajo; arriba en el tubo hay gas. Desde dos botellas de gas, unas mangueras llegan
+        hasta debajo del tubo. A la izquierda del tubo está el aparato para encender; arriba hay
+        una llave. Las letras de A a E están junto a las partes de la tabla siguiente.">
+        <rect x="30" y="296" width="560" height="12" fill="#604020" />
+        <!-- Gas bottles -->
+        <path fill="#ff0000" stroke="#222222" d="
+          M 70 296 V 186 C 70 162, 86 160, 86 150 H 114 C 114 160, 130 162, 130 186 V 296 Z" />
+        <path fill="#0000ff" stroke="#222222" d="
+          M 490 296 V 186 C 490 162, 506 160, 506 150 H 534 C 534 160, 550 162, 550 186 V 296 Z" />
+        <text class="bottle" x="100" y="240">H<tspan dy="5" font-size="14">2</tspan></text>
+        <text class="bottle" x="520" y="240">O<tspan dy="5" font-size="14">2</tspan></text>
+        <!-- Basin and tube: water below, gas above -->
+        <rect x="216" y="222" width="188" height="74" fill="#80bfff" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="M 216 204 V 296 H 404 V 204" />
+        <rect x="296" y="110" width="28" height="148" fill="#80bfff" />
+        <rect x="296" y="44" width="28" height="66" fill="#ffffff" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="
+          M 296 44 V 258 M 324 44 V 258" />
+        <path fill="none" stroke="#222222" d="
+          M 304 62 h 12 M 304 80 h 12 M 304 98 h 12 M 304 116 h 12 M 304 134 h 12
+          M 304 152 h 12 M 304 170 h 12 M 304 188 h 12" />
+        <rect x="284" y="30" width="52" height="14" fill="#996633" stroke="#222222" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="M 310 30 V 12 M 300 16 H 320" />
+        <!-- Ignition -->
+        <rect x="170" y="58" width="76" height="40" fill="#ffffff" stroke="#222222" />
+        <rect x="180" y="66" width="36" height="24" fill="#ff0000" stroke="#222222" />
+        <path fill="#000000" d="M 199 69 l -6 10 h 5 l -3 9 l 9 -12 h -5 l 4 -7 Z" />
+        <path fill="none" stroke="#222222" stroke-width="1.5" d="
+          M 236 72 H 268 V 36 H 304 V 50 M 236 84 H 276 V 40 H 316 V 50" />
+        <!-- Taps and hoses -->
+        <path fill="none" stroke="#cc5400" stroke-width="5" d="
+          M 100 138 H 156 C 190 138, 190 280, 262 280 C 284 280, 292 276, 300 270
+          M 520 138 H 464 C 430 138, 430 280, 358 280 C 336 280, 328 276, 320 270" />
+        <path fill="none" stroke="#222222" stroke-width="4" d="M 100 150 V 136 M 520 150 V 136" />
+        <rect x="134" y="126" width="6" height="24" fill="#ffffff" stroke="#222222" />
+        <rect x="480" y="126" width="6" height="24" fill="#ffffff" stroke="#222222" />
+        <!-- Letters -->
+        <text class="letter" x="137" y="116" text-anchor="middle">A</text>
+        <text class="letter" x="483" y="116" text-anchor="middle">B</text>
+        <text class="letter" x="208" y="50" text-anchor="middle">C</text>
+        <text class="letter" x="332" y="20">D</text>
+        <text class="letter" x="334" y="130">E</text>
+      </svg>
+      <figcaption>
+        Figura 1: el aparato. Las llaves y el encendido se manejan con un clic.
+      </figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr><th scope="col">Parte</th><th scope="col">Función</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A: llave de la botella izquierda</td><td>deja entrar hidrógeno en el tubo</td></tr>
+        <tr>
+          <td>B: llave de la botella derecha</td>
+          <td>deja entrar oxígeno o cloro en el tubo</td>
+        </tr>
+        <tr>
+          <td>C: encendido, botón rojo con un rayo</td>
+          <td>produce una chispa arriba en el tubo</td>
+        </tr>
+        <tr><td>D: llave superior</td><td>deja salir el gas del tubo</td></tr>
+        <tr><td>E: escala</td><td>muestra el volumen del gas en mililitros (ml)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Las botellas indican qué gas contienen: H₂ hidrógeno, O₂ oxígeno, Cl₂ cloro. La parte 3
+      explica qué significa el pequeño 2.
+    </p>
+    <p>
+      En el panel de control se eligen el gas de la botella derecha y el líquido de la cubeta.
+      Después, el tubo está vacío, es decir, sin gas. «Detener» (el cuadrado) también vacía el
+      tubo y cierra todas las llaves; con «Iniciar» (el triángulo) se continúa.
+    </p>
+    <p>
+      La escala empieza arriba en cero, porque allí se acumula el gas. Se lee en el límite entre
+      el gas y el líquido. De una marca corta a la siguiente hay 0,25&nbsp;ml; entre ellas hay que
+      estimar.
+    </p>
+
+    <section class="task" id="task-1">
+      <h4>Ejercicio 1: leer la escala</h4>
+      <figure>
+        <svg viewBox="0 0 620 196" role="img" aria-label="
+          Parte del tubo con los números 3, 4 y 5 de arriba abajo. Entre dos números hay tres
+          marcas cortas. Arriba hay gas, abajo agua. El límite está en la primera marca corta por
+          debajo del 4.">
+          <rect x="250" y="12" width="90" height="96" fill="#ffffff" />
+          <rect x="250" y="108" width="90" height="76.8"
+                fill="#80bfff" />
+          <path class="axis" d="M 250 12 V 184.8 M 340 12 V 184.8" />
+          <path class="axis" d="M 274 28 h 34 M 274 92 h 34 M 274 156 h 34" />
+          <path class="axis" d="
+            M 274 44 h 18 M 274 60 h 18 M 274 76 h 18 M 274 108 h 18 M 274 124 h 18
+            M 274 140 h 18 M 274 172 h 18" />
+          <text x="268" y="33" text-anchor="end">3</text>
+          <text x="268" y="97" text-anchor="end">4</text>
+          <text x="268" y="161" text-anchor="end">5</text>
+          <text x="356" y="65">gas</text>
+          <text x="356" y="151.4">agua</text>
+        </svg>
+        <figcaption>Figura 2: una parte de la escala.</figcaption>
+      </figure>
+      <p>¿Cuánto gas hay en el tubo?</p>
+      <details>
+        <summary>Solución</summary>
+        <p>
+          El límite está una marca corta por debajo del 4. Hacia abajo los valores aumentan, así
+          que son 4,25&nbsp;ml y no 3,75&nbsp;ml.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>Experimento 1: introducir gas y leer la escala</h4>
+      <p><strong>Montaje:</strong> Restablecer.</p>
+      <ol>
+        <li>
+          Abre la llave de la botella izquierda. En cuanto el gas llegue al 2, ciérrala de nuevo.
+        </li>
+        <li>Espera hasta que no suban más burbujas y lee el volumen.</li>
+        <li>Abre la llave superior hasta que no quede gas en el tubo y ciérrala de nuevo.</li>
+        <li>Repite todo, pero cierra la llave de la botella solo cuando el gas llegue al 10.</li>
+      </ol>
+      <ol class="questions">
+        <li>¿Cuánto gas hay al final en el tubo? ¿Por qué hay más que al cerrar la llave?</li>
+        <li>¿Por qué la segunda vez llega menos gas después de cerrar?</li>
+        <li>¿Cómo se introducen 6&nbsp;ml con la mayor exactitud posible?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>
+          2&nbsp;ml se convierten en unos 3,3&nbsp;ml; 10&nbsp;ml, en unos 10,7&nbsp;ml. Cuando se
+          cierra la llave, todavía hay burbujas en camino. Llegan arriba solo después.
+        </p>
+        <p>
+          La segunda vez, el gas del tubo ya llega muy abajo. El camino de las burbujas es más
+          corto, y hay menos en camino.
+        </p>
+        <p>
+          Para 6&nbsp;ml, cierra la llave algo más de 1&nbsp;ml antes, espera y añade el resto en
+          pequeñas porciones. Lee siempre la escala cuando ya no suban burbujas.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Parte 2: hidrógeno y oxígeno</h2>
+
+    <h3 id="oxyhydrogen">2 La reacción del gas detonante</h3>
+    <p>
+      El hidrógeno y el oxígeno reaccionan y forman agua. Al hacerlo se libera mucha energía. Una
+      mezcla de los dos gases se llama <strong>gas detonante</strong>: basta una chispa y
+      reacciona de golpe. Por eso solo se experimenta con gas detonante real en presencia de un
+      profesor o una profesora.
+    </p>
+    <p>hidrógeno + oxígeno → agua</p>
+
+    <section class="experiment" id="experiment-2">
+      <h4>Experimento 2: encender</h4>
+      <p><strong>Montaje:</strong> Restablecer.</p>
+      <ol>
+        <li>Introduce unos 4&nbsp;ml de hidrógeno (botella izquierda) y enciende.</li>
+        <li>
+          Pulsa «Detener» y de nuevo «Iniciar». Introduce unos 4&nbsp;ml de oxígeno (botella
+          derecha) y enciende.
+        </li>
+        <li>
+          Añade al oxígeno unos 4&nbsp;ml de hidrógeno y lee el volumen. Enciende y vuelve a leer.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué ocurre cuando solo hay un gas en el tubo?</li>
+        <li>¿En cuántos mililitros disminuye el gas en el paso 3?</li>
+        <li>Se ha formado agua. ¿Dónde está?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>Un gas solo no reacciona, tampoco el hidrógeno: para arder le falta oxígeno.</p>
+        <p>
+          En el paso 3 hay una explosión. De unos 8&nbsp;ml de gas quedan unos 2&nbsp;ml;
+          6&nbsp;ml han desaparecido.
+        </p>
+        <p>
+          El agua nueva es líquida y se une al resto del agua del tubo. Ocupa menos de una
+          milésima parte del espacio que necesitaban antes los dos gases. Por eso no se ve ninguna
+          diferencia.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="ratio">3 ¿En qué proporción?</h3>
+    <p>
+      En el experimento 2 sobró gas después del encendido. ¿Hay una mezcla con la que no sobre
+      nada? El siguiente experimento la busca. El volumen total es siempre el mismo, solo cambia
+      la mezcla.
+    </p>
+
+    <section class="experiment" id="experiment-3">
+      <h4>Experimento 3: cinco mezclas</h4>
+      <p>
+        <strong>Montaje:</strong> Prepara una tabla con las columnas hidrógeno, oxígeno, total y
+        resto. Restablecer.
+      </p>
+      <ol>
+        <li>Introduce 2&nbsp;ml de hidrógeno, espera y lee el volumen.</li>
+        <li>Introduce oxígeno hasta que haya en total 12&nbsp;ml en el tubo. Espera y lee.</li>
+        <li>Enciende y lee el resto. Después pulsa «Detener» y de nuevo «Iniciar».</li>
+        <li>
+          Haz lo mismo con 4, 6, 8 y 10&nbsp;ml de hidrógeno. Completa siempre con oxígeno hasta
+          12&nbsp;ml.
+        </li>
+        <li>
+          Representa el resto frente al volumen de hidrógeno: hidrógeno hacia la derecha, resto
+          hacia arriba.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>¿Con qué mezcla sobra menos gas?</li>
+        <li>¿En qué proporción reaccionan los dos gases?</li>
+        <li>¿Qué forma tiene la curva? ¿Por qué?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hidrógeno</th>
+              <th scope="col">Oxígeno</th>
+              <th scope="col">Total</th>
+              <th scope="col">Resto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2&nbsp;ml</td><td>10&nbsp;ml</td><td>12&nbsp;ml</td><td>9&nbsp;ml</td></tr>
+            <tr><td>4&nbsp;ml</td><td>8&nbsp;ml</td><td>12&nbsp;ml</td><td>6&nbsp;ml</td></tr>
+            <tr><td>6&nbsp;ml</td><td>6&nbsp;ml</td><td>12&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>8&nbsp;ml</td><td>4&nbsp;ml</td><td>12&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+            <tr><td>10&nbsp;ml</td><td>2&nbsp;ml</td><td>12&nbsp;ml</td><td>6&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 316" role="img" aria-label="
+            Diagrama con el volumen de hidrógeno hacia la derecha y el resto hacia arriba, ambos
+            en mililitros. La curva baja en línea recta desde un resto de 9 ml con 2 ml de
+            hidrógeno hasta cero con 8 ml de hidrógeno y después sube rápidamente hasta 6 ml con
+            10 ml de hidrógeno.">
+            <path class="grid" d="
+              M 170 262 V 22 M 250 262 V 22 M 330 262 V 22 M 410 262 V 22 M 490 262 V 22
+              M 570 262 V 22 M 90 222 H 570 M 90 182 H 570 M 90 142 H 570 M 90 102 H 570
+              M 90 62 H 570 M 90 22 H 570" />
+            <path class="axis" d="M 90 22 V 262 H 570" />
+            <text x="90" y="282" text-anchor="middle">0</text>
+            <text x="170" y="282" text-anchor="middle">2</text>
+            <text x="250" y="282" text-anchor="middle">4</text>
+            <text x="330" y="282" text-anchor="middle">6</text>
+            <text x="410" y="282" text-anchor="middle">8</text>
+            <text x="490" y="282" text-anchor="middle">10</text>
+            <text x="570" y="282" text-anchor="middle">12</text>
+            <text x="82" y="227" text-anchor="end">2</text>
+            <text x="82" y="187" text-anchor="end">4</text>
+            <text x="82" y="147" text-anchor="end">6</text>
+            <text x="82" y="107" text-anchor="end">8</text>
+            <text x="82" y="67" text-anchor="end">10</text>
+            <text x="82" y="27" text-anchor="end">12</text>
+            <text x="330" y="306" text-anchor="middle">Hidrógeno (ml)</text>
+            <text transform="translate(40 142) rotate(-90)" text-anchor="middle">Resto (ml)</text>
+            <path class="curve" d="M 170 82 L 250 142 L 330 202 L 410 262 L 490 142" />
+            <circle class="reading" cx="170" cy="82" r="5" />
+            <circle class="reading" cx="250" cy="142" r="5" />
+            <circle class="reading" cx="330" cy="202" r="5" />
+            <circle class="reading" cx="410" cy="262" r="5" />
+            <circle class="reading" cx="490" cy="142" r="5" />
+            <text x="266.0" y="102">sobra oxígeno</text>
+            <text x="498.0" y="182">sobra</text>
+            <text x="498.0" y="201">hidrógeno</text>
+            <text class="letter" x="400" y="236.0" text-anchor="middle">2 : 1</text>
+          </svg>
+          <figcaption>Figura 3: el resto de cinco mezclas de 12 ml cada una.</figcaption>
+        </figure>
+        <p>
+          Con 8&nbsp;ml de hidrógeno y 4&nbsp;ml de oxígeno no sobra nada. Los gases reaccionan en
+          la proporción 2&nbsp;:&nbsp;1.
+        </p>
+        <p>
+          La curva parece una V. A la izquierda del punto más bajo hay muy poco hidrógeno y sobra
+          oxígeno. A la derecha ocurre lo contrario.
+        </p>
+        <p class="key">2 volúmenes de hidrógeno reaccionan con 1 volumen de oxígeno.</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-2">
+      <h4>Ejercicio 2: predecir el resto</h4>
+      <p>
+        ¿Qué gas sobra después del encendido, y cuánto? Primero calcula y después mide en la
+        simulación.
+      </p>
+      <ol class="questions">
+        <li>5&nbsp;ml de hidrógeno y 5&nbsp;ml de oxígeno</li>
+        <li>9&nbsp;ml de hidrógeno y 3&nbsp;ml de oxígeno</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>
+            5&nbsp;ml de hidrógeno necesitan 2,5&nbsp;ml de oxígeno. Sobran 2,5&nbsp;ml de
+            oxígeno.
+          </li>
+          <li>
+            3&nbsp;ml de oxígeno necesitan 6&nbsp;ml de hidrógeno. Sobran 3&nbsp;ml de hidrógeno.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="task" id="task-3">
+      <h4>Ejercicio 3: comparar cantidades distintas <span class="level">ampliación</span></h4>
+      <p>
+        Cuatro grupos han usado cantidades distintas de gas. Sus valores no encajan en el diagrama
+        del experimento 3, porque este solo vale para 12&nbsp;ml.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Grupo</th>
+            <th scope="col">Hidrógeno</th>
+            <th scope="col">Total</th>
+            <th scope="col">Resto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>3&nbsp;ml</td><td>9&nbsp;ml</td><td>4,5&nbsp;ml</td></tr>
+          <tr><td>2</td><td>5&nbsp;ml</td><td>10&nbsp;ml</td><td>2,5&nbsp;ml</td></tr>
+          <tr><td>3</td><td>6&nbsp;ml</td><td>9&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+          <tr><td>4</td><td>8&nbsp;ml</td><td>10&nbsp;ml</td><td>4&nbsp;ml</td></tr>
+        </tbody>
+      </table>
+      <ol class="questions">
+        <li>
+          Calcula dos fracciones para cada grupo: hidrógeno dividido entre total y resto dividido
+          entre total.
+        </li>
+        <li>Representa ambas fracciones en un diagrama. ¿Qué forma resulta?</li>
+        <li>¿Por qué encajan ahora los valores de los cuatro grupos?</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Grupo</th>
+              <th scope="col">Hidrógeno : total</th>
+              <th scope="col">Resto : total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0,33</td><td>0,50</td></tr>
+            <tr><td>2</td><td>0,50</td><td>0,25</td></tr>
+            <tr><td>3</td><td>0,67</td><td>0,00</td></tr>
+            <tr><td>4</td><td>0,80</td><td>0,40</td></tr>
+          </tbody>
+        </table>
+        <ol class="questions">
+          <li>Véase la tabla.</li>
+          <li>
+            De nuevo una curva en forma de V. El punto más bajo está en 0,67: dos tercios de la
+            mezcla son hidrógeno y un tercio es oxígeno. Es la proporción 2&nbsp;:&nbsp;1.
+          </li>
+          <li>
+            Con el doble de gas, el resto también es el doble. Al dividir entre el volumen total,
+            la cantidad desaparece y solo cuenta la mezcla.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="rest">4 ¿Qué gas sobra?</h3>
+    <p>
+      En el ejercicio 2 se pudo calcular qué gas sobra. ¿Es cierto? El hidrógeno y el oxígeno son
+      incoloros. (En la simulación son blancos para que se vean.) En el laboratorio ayuda una
+      prueba: en oxígeno, una astilla de madera incandescente vuelve a arder; el hidrógeno
+      mezclado con aire arde con una breve detonación o un silbido. En el eudiómetro hay otra
+      manera.
+    </p>
+
+    <section class="experiment" id="experiment-4">
+      <h4>Experimento 4: examinar el resto</h4>
+      <p><strong>Montaje:</strong> Restablecer.</p>
+      <ol>
+        <li>Introduce 3&nbsp;ml de hidrógeno y 6&nbsp;ml de oxígeno, enciende y lee el resto.</li>
+        <li>Enciende otra vez.</li>
+        <li>Añade 4&nbsp;ml de hidrógeno, enciende y vuelve a leer.</li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué gas sobra después del paso 1? ¿Cómo se reconoce?</li>
+        <li>Comprueba con un cálculo: ¿cuánto gas debe sobrar después del paso 3?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>
+          Después del paso 1 son unos 4,5&nbsp;ml. Este resto no reacciona solo, pero con
+          hidrógeno nuevo vuelve a haber una explosión. Así que es oxígeno.
+        </p>
+        <p>
+          En el paso 1, 3&nbsp;ml de hidrógeno consumen 1,5&nbsp;ml de oxígeno; quedan
+          4,5&nbsp;ml. En el paso 3, 4&nbsp;ml de hidrógeno consumen otros 2&nbsp;ml. Sobran
+          2,5&nbsp;ml de oxígeno.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-4">
+      <h4>Ejercicio 4: ¿cuánto oxígeno hay en el aire? <span class="level">ampliación</span></h4>
+      <p>
+        Antes se usaba el eudiómetro para averiguar cuánto oxígeno contiene el aire. En un
+        eudiómetro se introducen 10&nbsp;ml de aire y 6&nbsp;ml de hidrógeno. Después del
+        encendido quedan 9,7&nbsp;ml de gas.
+      </p>
+      <ol class="questions">
+        <li>¿Cuánto gas ha desaparecido?</li>
+        <li>¿Cuánto de él era oxígeno?</li>
+        <li>¿Qué porcentaje del aire es oxígeno?</li>
+        <li>¿Por qué se usa más hidrógeno del necesario?</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>16&nbsp;ml − 9,7&nbsp;ml = 6,3&nbsp;ml</li>
+          <li>
+            Han desaparecido 2 partes de hidrógeno y 1 parte de oxígeno. Un tercio era, por tanto,
+            oxígeno: 2,1&nbsp;ml.
+          </li>
+          <li>2,1&nbsp;ml de 10&nbsp;ml son el 21&nbsp;%.</li>
+          <li>Solo así se consume todo el oxígeno.</li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>Parte 3: el agua como gas</h2>
+
+    <h3 id="steam">5 El vapor de agua</h3>
+    <p>
+      Hasta ahora, el agua que se formaba era líquida. ¿Cuánto espacio necesita como gas? Para
+      ello, el tubo debe estar a más de 100&nbsp;°C. El agua de la cubeta también se evaporaría.
+      Por eso el tubo está ahora en <strong>mercurio</strong>, un metal líquido que no hierve
+      hasta los 357&nbsp;°C.
+    </p>
+    <p>
+      El vapor de mercurio es tóxico: daña el cerebro, los riñones y los pulmones. En la
+      simulación, el experimento no es peligroso.
+    </p>
+    <p>
+      Con mercurio aparece la calefacción a la derecha del tubo. El campo superior muestra la
+      temperatura del tubo; el inferior, la temperatura deseada. Las flechas dobles la cambian en
+      10&nbsp;°C; las sencillas, en 1&nbsp;°C.
+    </p>
+
+    <section class="experiment" id="experiment-5">
+      <h4>Experimento 5: encender en caliente</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elige mercurio en el panel de control.</p>
+      <ol>
+        <li>Ajusta 150&nbsp;°C y espera hasta que el tubo esté a esa temperatura.</li>
+        <li>
+          Introduce 6&nbsp;ml de hidrógeno y después oxígeno hasta que haya en total 9&nbsp;ml en
+          el tubo. Aquí llega más gas después de cerrar: cierra la llave unos 2&nbsp;ml antes y
+          añade el resto en pequeñas porciones. Enciende y lee.
+        </li>
+        <li>Ajusta 20&nbsp;°C y observa el gas y la temperatura mientras se enfría.</li>
+        <li>Ajusta otra vez 150&nbsp;°C.</li>
+      </ol>
+      <ol class="questions">
+        <li>¿Cuánto vapor de agua se ha formado?</li>
+        <li>¿En qué proporción están el hidrógeno, el oxígeno y el vapor de agua?</li>
+        <li>¿Qué ocurre en los pasos 3 y 4?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>
+          6&nbsp;ml de hidrógeno y 3&nbsp;ml de oxígeno se convierten en 6&nbsp;ml de vapor de
+          agua. La proporción es 2&nbsp;:&nbsp;1&nbsp;:&nbsp;2.
+        </p>
+        <p>
+          Cuando la temperatura baja a 100&nbsp;°C, el vapor se vuelve líquido y la columna de gas
+          desaparece. Si queda un pequeño resto, había un poco de más de uno de los gases. Por
+          encima de 100&nbsp;°C el agua se evapora de nuevo, y a 150&nbsp;°C vuelven a ser
+          6&nbsp;ml.
+        </p>
+        <p class="key">
+          2 volúmenes de hidrógeno y 1 volumen de oxígeno dan 2 volúmenes de vapor de agua.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>Ejercicio 5: caliente y frío</h4>
+      <p>A 150&nbsp;°C hay en el tubo 3&nbsp;ml de hidrógeno y 3&nbsp;ml de oxígeno.</p>
+      <ol class="questions">
+        <li>¿Qué gases hay en el tubo después del encendido, y cuánto en total?</li>
+        <li>¿Qué gas queda después de enfriar a 20&nbsp;°C?</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>
+            3&nbsp;ml de hidrógeno consumen 1,5&nbsp;ml de oxígeno y dan 3&nbsp;ml de vapor de
+            agua. Con los 1,5&nbsp;ml de oxígeno restantes son 4,5&nbsp;ml.
+          </li>
+          <li>
+            Solo el oxígeno. Pero la escala muestra solo alrededor de 1&nbsp;ml. La parte 5
+            explica por qué.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="particles">6 De los volúmenes a las partículas</h3>
+    <p>
+      En 1811, Amedeo Avogadro supuso lo siguiente: volúmenes iguales de todos los gases contienen
+      el mismo número de partículas a la misma temperatura y la misma presión. Es la <strong>ley
+      de Avogadro</strong>. Con ella, los volúmenes del experimento 5 revelan algo sobre las
+      partículas.
+    </p>
+
+    <section class="task" id="task-6">
+      <h4>Ejercicio 6: lo que el experimento 5 revela sobre las partículas</h4>
+      <ol class="questions">
+        <li>
+          Según el experimento 5, ¿cuántas partículas de agua se forman con 2 partículas de
+          hidrógeno y 1 partícula de oxígeno?
+        </li>
+        <li>
+          Supón que los dos gases estuvieran formados por átomos sueltos y que una partícula de
+          agua se formara con 2 átomos de hidrógeno y 1 átomo de oxígeno. ¿Cuánto vapor de agua
+          darían entonces 6&nbsp;ml de hidrógeno y 3&nbsp;ml de oxígeno?
+        </li>
+        <li>
+          El experimento 5 dio otro resultado. ¿Qué debe cumplir, pues, una partícula de oxígeno?
+        </li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>
+            2 partículas de agua, porque los volúmenes están en la proporción
+            2&nbsp;:&nbsp;1&nbsp;:&nbsp;2.
+          </li>
+          <li>
+            2 partículas de hidrógeno y 1 partícula de oxígeno se convertirían en solo 1 partícula
+            de agua. Se formarían 3&nbsp;ml de vapor de agua.
+          </li>
+          <li>
+            Se midieron 6&nbsp;ml, el doble. En cada partícula de agua hay oxígeno, y 1 partícula
+            de oxígeno basta para 2 partículas de agua. Por tanto, tiene que poder dividirse.
+          </li>
+        </ol>
+        <p>
+          Las partículas de oxígeno están formadas por dos átomos: O₂. También el hidrógeno está
+          formado por <strong>moléculas</strong> de dos átomos: H₂. Eso es lo que significa el
+          pequeño 2 de las botellas.
+        </p>
+        <figure>
+          <svg viewBox="0 0 620 146" role="img" aria-label="
+            Cajas del mismo tamaño con dos moléculas cada una. Dos cajas de hidrógeno y una caja
+            de oxígeno dan dos cajas de vapor de agua. Las moléculas de hidrógeno y de oxígeno
+            tienen dos átomos; las de agua, un átomo de oxígeno y dos átomos de hidrógeno.">
+            <rect class="box" x="48" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="70" cy="34" r="9" />
+            <text class="atom" x="70" y="38">H</text>
+            <circle class="hydrogen" cx="86" cy="34" r="9" />
+            <text class="atom" x="86" y="38">H</text>
+            <circle class="hydrogen" cx="94" cy="70" r="9" />
+            <text class="atom" x="94" y="74">H</text>
+            <circle class="hydrogen" cx="110" cy="70" r="9" />
+            <text class="atom" x="110" y="74">H</text>
+            <rect class="box" x="136" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="158" cy="34" r="9" />
+            <text class="atom" x="158" y="38">H</text>
+            <circle class="hydrogen" cx="174" cy="34" r="9" />
+            <text class="atom" x="174" y="38">H</text>
+            <circle class="hydrogen" cx="182" cy="70" r="9" />
+            <text class="atom" x="182" y="74">H</text>
+            <circle class="hydrogen" cx="198" cy="70" r="9" />
+            <text class="atom" x="198" y="74">H</text>
+            <text x="134" y="116" text-anchor="middle">2 volúmenes</text>
+            <text x="134" y="135" text-anchor="middle">hidrógeno</text>
+            <text class="sign" x="244" y="61" text-anchor="middle">+</text>
+            <rect class="box" x="268" y="10" width="84" height="84" />
+            <circle class="oxygen" cx="287" cy="34" r="12" />
+            <text class="atom" x="287" y="38">O</text>
+            <circle class="oxygen" cx="309" cy="34" r="12" />
+            <text class="atom" x="309" y="38">O</text>
+            <circle class="oxygen" cx="311" cy="70" r="12" />
+            <text class="atom" x="311" y="74">O</text>
+            <circle class="oxygen" cx="333" cy="70" r="12" />
+            <text class="atom" x="333" y="74">O</text>
+            <text x="310" y="116" text-anchor="middle">1 volumen</text>
+            <text x="310" y="135" text-anchor="middle">oxígeno</text>
+            <text class="sign" x="376" y="61" text-anchor="middle">→</text>
+            <rect class="box" x="400" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="415" cy="42" r="9" />
+            <text class="atom" x="415" y="46">H</text>
+            <circle class="hydrogen" cx="445" cy="42" r="9" />
+            <text class="atom" x="445" y="46">H</text>
+            <circle class="oxygen" cx="430" cy="32" r="12" />
+            <text class="atom" x="430" y="36">O</text>
+            <circle class="hydrogen" cx="439" cy="78" r="9" />
+            <text class="atom" x="439" y="82">H</text>
+            <circle class="hydrogen" cx="469" cy="78" r="9" />
+            <text class="atom" x="469" y="82">H</text>
+            <circle class="oxygen" cx="454" cy="68" r="12" />
+            <text class="atom" x="454" y="72">O</text>
+            <rect class="box" x="488" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="503" cy="42" r="9" />
+            <text class="atom" x="503" y="46">H</text>
+            <circle class="hydrogen" cx="533" cy="42" r="9" />
+            <text class="atom" x="533" y="46">H</text>
+            <circle class="oxygen" cx="518" cy="32" r="12" />
+            <text class="atom" x="518" y="36">O</text>
+            <circle class="hydrogen" cx="527" cy="78" r="9" />
+            <text class="atom" x="527" y="82">H</text>
+            <circle class="hydrogen" cx="557" cy="78" r="9" />
+            <text class="atom" x="557" y="82">H</text>
+            <circle class="oxygen" cx="542" cy="68" r="12" />
+            <text class="atom" x="542" y="72">O</text>
+            <text x="486" y="116" text-anchor="middle">2 volúmenes</text>
+            <text x="486" y="135" text-anchor="middle">vapor de agua</text>
+          </svg>
+          <figcaption>
+            Figura 4: cajas iguales representan volúmenes iguales. En cada una hay el mismo número
+            de moléculas.
+          </figcaption>
+        </figure>
+        <p>2&nbsp;H₂ + O₂ → 2&nbsp;H₂O</p>
+      </details>
+    </section>
+
+
+    <h2>Parte 4: hidrógeno y cloro</h2>
+
+    <h3 id="hydrogen-chloride">7 El cloruro de hidrógeno</h3>
+    <p>
+      El cloro es un gas tóxico de color amarillo verdoso. También con él forma el hidrógeno una
+      mezcla explosiva. Al reaccionar se forma <strong>cloruro de hidrógeno</strong>, que también
+      es un gas.
+    </p>
+    <p>El cloro ataca el mercurio. Por eso este experimento solo es posible con agua.</p>
+
+    <section class="experiment" id="experiment-6">
+      <h4>Experimento 6: hidrógeno y cloro</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elige cloro en el panel de control.</p>
+      <ol>
+        <li>
+          Introduce 3&nbsp;ml de cloro y después hidrógeno hasta que haya en total 9&nbsp;ml en el
+          tubo. Enciende y lee el resto. Pulsa «Detener» y de nuevo «Iniciar».
+        </li>
+        <li>Lo mismo con 6&nbsp;ml de cloro y 3&nbsp;ml de hidrógeno.</li>
+        <li>Busca una mezcla con la que no sobre nada.</li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué gas sobra en el paso 1 y cuál en el paso 2? ¿Cómo se ve?</li>
+        <li>¿En qué proporción reaccionan el hidrógeno y el cloro?</li>
+        <li>
+          El cloruro de hidrógeno es un gas. ¿Por qué no está en el tubo después del encendido?
+        </li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hidrógeno</th>
+              <th scope="col">Cloro</th>
+              <th scope="col">Resto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>6&nbsp;ml</td><td>3&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>3&nbsp;ml</td><td>6&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>4&nbsp;ml</td><td>4&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <p>
+          En el paso 1 el resto es blanco, es decir, hidrógeno. En el paso 2 es amarillo verdoso,
+          es decir, cloro.
+        </p>
+        <p>
+          Las dos veces han reaccionado 3&nbsp;ml de hidrógeno con 3&nbsp;ml de cloro. Sin resto
+          solo reaccionan volúmenes iguales, por ejemplo 4&nbsp;ml de cada uno: la proporción es
+          1&nbsp;:&nbsp;1.
+        </p>
+        <p>
+          El cloruro de hidrógeno se disuelve muy bien en agua. La disolución se llama ácido
+          clorhídrico.
+        </p>
+        <p class="key">1 volumen de hidrógeno reacciona con 1 volumen de cloro.</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-7">
+      <h4>Ejercicio 7: la fórmula del cloruro de hidrógeno</h4>
+      <ol class="questions">
+        <li>
+          Según la ley de Avogadro, ¿qué se deduce para las partículas de la proporción del
+          experimento 6?
+        </li>
+        <li>
+          En la botella verde pone Cl₂. ¿Cuáles son la ecuación de la reacción y la fórmula del
+          cloruro de hidrógeno?
+        </li>
+        <li>
+          Supón que el cloruro de hidrógeno se quedara en el tubo como gas. ¿Cuánto gas habría
+          entonces en el tubo después del paso 1 del experimento 6?
+        </li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>Por cada partícula de hidrógeno hay una partícula de cloro.</li>
+          <li>H₂ + Cl₂ → 2&nbsp;HCl. La fórmula es HCl.</li>
+          <li>
+            9&nbsp;ml, tanto como antes: sobran 3&nbsp;ml de hidrógeno, y 3&nbsp;ml de hidrógeno y
+            3&nbsp;ml de cloro se convierten en 6&nbsp;ml de cloruro de hidrógeno.
+          </li>
+        </ol>
+        <figure>
+          <svg viewBox="0 0 620 146" role="img" aria-label="
+            Cajas del mismo tamaño con dos moléculas cada una. Una caja de hidrógeno y una caja de
+            cloro dan dos cajas de cloruro de hidrógeno. Cada molécula de cloruro de hidrógeno
+            tiene un átomo de hidrógeno y un átomo de cloro.">
+            <rect class="box" x="92" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="114" cy="34" r="9" />
+            <text class="atom" x="114" y="38">H</text>
+            <circle class="hydrogen" cx="130" cy="34" r="9" />
+            <text class="atom" x="130" y="38">H</text>
+            <circle class="hydrogen" cx="138" cy="70" r="9" />
+            <text class="atom" x="138" y="74">H</text>
+            <circle class="hydrogen" cx="154" cy="70" r="9" />
+            <text class="atom" x="154" y="74">H</text>
+            <text x="134" y="116" text-anchor="middle">1 volumen</text>
+            <text x="134" y="135" text-anchor="middle">hidrógeno</text>
+            <text class="sign" x="200" y="61" text-anchor="middle">+</text>
+            <rect class="box" x="224" y="10" width="84" height="84" />
+            <circle class="chlorine" cx="242" cy="34" r="13" />
+            <text class="atom" x="242" y="38">Cl</text>
+            <circle class="chlorine" cx="266" cy="34" r="13" />
+            <text class="atom" x="266" y="38">Cl</text>
+            <circle class="chlorine" cx="266" cy="70" r="13" />
+            <text class="atom" x="266" y="74">Cl</text>
+            <circle class="chlorine" cx="290" cy="70" r="13" />
+            <text class="atom" x="290" y="74">Cl</text>
+            <text x="266" y="116" text-anchor="middle">1 volumen</text>
+            <text x="266" y="135" text-anchor="middle">cloro</text>
+            <text class="sign" x="332" y="61" text-anchor="middle">→</text>
+            <rect class="box" x="356" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="372" cy="34" r="9" />
+            <text class="atom" x="372" y="38">H</text>
+            <circle class="chlorine" cx="392" cy="34" r="13" />
+            <text class="atom" x="392" y="38">Cl</text>
+            <circle class="hydrogen" cx="396" cy="70" r="9" />
+            <text class="atom" x="396" y="74">H</text>
+            <circle class="chlorine" cx="416" cy="70" r="13" />
+            <text class="atom" x="416" y="74">Cl</text>
+            <rect class="box" x="444" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="460" cy="34" r="9" />
+            <text class="atom" x="460" y="38">H</text>
+            <circle class="chlorine" cx="480" cy="34" r="13" />
+            <text class="atom" x="480" y="38">Cl</text>
+            <circle class="hydrogen" cx="484" cy="70" r="9" />
+            <text class="atom" x="484" y="74">H</text>
+            <circle class="chlorine" cx="504" cy="70" r="13" />
+            <text class="atom" x="504" y="74">Cl</text>
+            <text x="442" y="116" text-anchor="middle">2 volúmenes</text>
+            <text x="442" y="135" text-anchor="middle">cloruro de hidrógeno</text>
+          </svg>
+          <figcaption>Figura 5: el hidrógeno y el cloro como partículas.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+
+    <h2>Parte 5: gases y temperatura</h2>
+
+    <h3 id="heating">8 Calentar gases</h3>
+    <p>
+      Hasta ahora los gases han reaccionado. ¿Qué ocurre con un gas que solo se calienta? La
+      presión no cambia, porque el tubo está abierto por abajo.
+    </p>
+
+    <section class="experiment" id="experiment-7">
+      <h4>Experimento 7: calentar un gas</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elige mercurio en el panel de control.</p>
+      <ol>
+        <li>Introduce 12&nbsp;ml de hidrógeno.</li>
+        <li>Ajusta 250&nbsp;°C y observa cómo cambia el volumen.</li>
+        <li>Ajusta 20&nbsp;°C, espera y lee el volumen.</li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué ocurre al calentar?</li>
+        <li>¿Por qué hay al final menos gas en el tubo que al principio?</li>
+        <li>¿Cómo se puede evitar esto en el siguiente experimento?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>
+          El gas se dilata y empuja mercurio fuera del tubo por abajo, hasta llenar todo el tubo.
+          En el tubo caben 20&nbsp;ml, pero a 250&nbsp;°C los 12&nbsp;ml necesitarían algo más de
+          21&nbsp;ml. Lo que no cabe escapa por abajo.
+        </p>
+        <p>
+          Después de enfriar falta ese gas: solo quedan unos 11&nbsp;ml. Para una medición, por
+          tanto, hay que introducir tan poco gas que también en caliente quepa en la escala. Esta
+          llega hasta 15&nbsp;ml.
+        </p>
+        <p>
+          Esto explica también el ejercicio 5: 1,5&nbsp;ml de oxígeno a 150&nbsp;°C son a
+          20&nbsp;°C solo alrededor de 1&nbsp;ml.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="absolute-zero">9 El cero absoluto</h3>
+    <p>
+      Cuanto más frío está un gas, menos espacio necesita. ¿Hasta dónde llega esto? Por debajo de
+      20&nbsp;°C no se puede medir en la simulación, pero un diagrama ayuda.
+    </p>
+
+    <section class="experiment" id="experiment-8">
+      <h4>Experimento 8: determinar el cero absoluto</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elige mercurio en el panel de control.</p>
+      <ol>
+        <li>Introduce 6&nbsp;ml de hidrógeno y lee el volumen a 20&nbsp;°C.</li>
+        <li>
+          Ajusta uno tras otro 100&nbsp;°C, 200&nbsp;°C y 300&nbsp;°C. Espera cada vez hasta que
+          el tubo esté a esa temperatura y lee el volumen.
+        </li>
+        <li>
+          Representa el volumen frente a la temperatura. La temperatura debe ir de −300&nbsp;°C a
+          300&nbsp;°C; el volumen, de 0 a 12&nbsp;ml.
+        </li>
+        <li>
+          Traza una línea por los puntos y prolóngala hacia la izquierda hasta que el volumen sea
+          cero.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué forma tiene la línea? ¿Qué significa eso para el volumen y la temperatura?</li>
+        <li>¿A qué temperatura es cero el volumen?</li>
+        <li>¿Qué significa esa temperatura?</li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Temperatura</th><th scope="col">Volumen</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>20&nbsp;°C</td><td>6,0&nbsp;ml</td></tr>
+            <tr><td>100&nbsp;°C</td><td>7,6&nbsp;ml</td></tr>
+            <tr><td>200&nbsp;°C</td><td>9,7&nbsp;ml</td></tr>
+            <tr><td>300&nbsp;°C</td><td>11,7&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 316" role="img" aria-label="
+            Diagrama con la temperatura de menos 300 a 300 grados Celsius hacia la derecha y el
+            volumen en mililitros hacia arriba. Los cuatro puntos medidos están en una recta.
+            Prolongada hacia la izquierda, llega al volumen cero a unos menos 273 grados Celsius.">
+            <path class="grid" d="
+              M 146 262 V 34 M 232 262 V 34 M 318 262 V 34 M 404 262 V 34 M 490 262 V 34
+              M 576 262 V 34 M 60 224 H 576 M 60 186 H 576 M 60 148 H 576 M 60 110 H 576
+              M 60 72 H 576 M 60 34 H 576" />
+            <path class="axis" d="M 60 34 V 262 H 576" />
+            <text x="60" y="282" text-anchor="middle">−300</text>
+            <text x="146" y="282" text-anchor="middle">−200</text>
+            <text x="232" y="282" text-anchor="middle">−100</text>
+            <text x="318" y="282" text-anchor="middle">0</text>
+            <text x="404" y="282" text-anchor="middle">100</text>
+            <text x="490" y="282" text-anchor="middle">200</text>
+            <text x="576" y="282" text-anchor="middle">300</text>
+            <text x="52" y="229" text-anchor="end">2</text>
+            <text x="52" y="191" text-anchor="end">4</text>
+            <text x="52" y="153" text-anchor="end">6</text>
+            <text x="52" y="115" text-anchor="end">8</text>
+            <text x="52" y="77" text-anchor="end">10</text>
+            <text x="52" y="39" text-anchor="end">12</text>
+            <text x="318" y="306" text-anchor="middle">Temperatura (°C)</text>
+            <text transform="translate(20 148) rotate(-90)" text-anchor="middle">Volumen (ml)</text>
+            <path class="curve extended" d="M 335.2 148 L 83.2 262" />
+            <path class="curve" d="M 335.2 148 L 576 39.1" />
+            <circle class="reading" cx="335.2" cy="148" r="5" />
+            <circle class="reading" cx="404" cy="117.6" r="5" />
+            <circle class="reading" cx="490" cy="77.7" r="5" />
+            <circle class="reading" cx="576" cy="39.7" r="5" />
+            <circle class="reading" cx="83.2" cy="262" r="5" />
+            <text class="letter" x="150.3" y="253">Volumen cero a unos −273 °C</text>
+          </svg>
+          <figcaption>
+            Figura 6: el volumen de 6 ml de hidrógeno a cuatro temperaturas. Línea discontinua: la
+            recta prolongada.
+          </figcaption>
+        </figure>
+        <p>
+          Los puntos están en una recta: con cada grado, el volumen crece lo mismo. Prolongada, la
+          recta llega a cero a unos −273&nbsp;°C.
+        </p>
+        <p>
+          Errores de lectura de solo 0,1&nbsp;ml desplazan ese punto entre 5 y 15&nbsp;°C.
+          Cualquier valor entre −290&nbsp;°C y −255&nbsp;°C es una buena medición.
+        </p>
+        <p>
+          El volumen no puede ser menor que cero, así que tampoco hay temperaturas más bajas.
+          Guillaume Amontons tuvo una idea parecida hacia 1700, al medir la presión del aire. Hoy
+          se conoce con exactitud el <strong>cero absoluto</strong>: −273,15&nbsp;°C. Ya no se
+          explica por el volumen, sino por la energía.
+        </p>
+        <p>
+          Un gas real nunca llega al volumen cero. Antes se vuelve líquido; el hidrógeno, a unos
+          −253&nbsp;°C.
+        </p>
+        <p class="key">
+          A presión constante, el volumen de un gas disminuye de manera uniforme con la
+          temperatura. La recta prolongada llega a cero en el cero absoluto.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-8">
+      <h4>Ejercicio 8: calcular con kelvin <span class="level">ampliación</span></h4>
+      <p>
+        La escala Kelvin empieza en el cero absoluto con 0 kelvin (K). Un paso de 1&nbsp;K es tan
+        grande como uno de 1&nbsp;°C.
+      </p>
+      <ol class="questions">
+        <li>¿Cómo se convierten los °C en kelvin? Usa el resultado del experimento 8.</li>
+        <li>¿Cuántos kelvin son 20&nbsp;°C y 100&nbsp;°C?</li>
+        <li>
+          ¿Qué ocurre con el volumen cuando la temperatura en kelvin se duplica? La línea del
+          experimento 8 ayuda.
+        </li>
+        <li>
+          Se calientan 5&nbsp;ml de gas a partir de 20&nbsp;°C. ¿A cuántos °C son 10&nbsp;ml?
+          Compruébalo en la simulación.
+        </li>
+        <li>¿Qué volumen tendrían a −100&nbsp;°C 6&nbsp;ml de gas de 20&nbsp;°C?</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>temperatura en K = temperatura en °C + 273</li>
+          <li>293&nbsp;K y 373&nbsp;K</li>
+          <li>
+            También se duplica. Medida en kelvin, la recta empieza en cero; el volumen y la
+            temperatura crecen en la misma proporción, siempre que la presión no cambie.
+          </li>
+          <li>Doble volumen, doble temperatura: 2 × 293&nbsp;K = 586&nbsp;K. Son 313&nbsp;°C.</li>
+          <li>−100&nbsp;°C son 173&nbsp;K. 6&nbsp;ml × 173&nbsp;/&nbsp;293 ≈ 3,5&nbsp;ml</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">10 Límites del modelo</h3>
+    <p>Una simulación siempre omite algo.</p>
+
+    <section class="task" id="task-9">
+      <h4>Ejercicio 9: modelo y realidad</h4>
+      <ol class="questions">
+        <li>¿Qué sería distinto en un experimento real? Nombra tres ejemplos.</li>
+        <li>¿Demuestra el experimento 8 que existe un cero absoluto?</li>
+      </ol>
+      <details>
+        <summary>Solución</summary>
+        <ol class="questions">
+          <li>
+            Por ejemplo: también el cloro se disuelve en parte en agua. Sobre el agua, el gas
+            siempre contiene algo de vapor de agua. El mercurio caliente se evapora en parte. No
+            todas las mezclas se pueden encender. Trabajar con gas detonante, cloro y mercurio
+            caliente sería peligroso. Todas las simplificaciones están en la página
+            <a href="../about/es.html">Fundamentos</a>.
+          </li>
+          <li>
+            No. La simulación calcula con una regla que ya contiene el cero absoluto. El
+            experimento solo muestra cómo se encuentra. A su favor hablan mediciones con gases
+            reales, y también allí la recta solo se prolonga.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>Fuentes</h2>
+    <p>Las mediciones proceden de la simulación.</p>
+    <ul>
+      <li>
+        OpenStax: Chemistry 2e (en inglés).
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">9.2</a>
+        volumen y temperatura, ley de Avogadro,
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions">9.3</a>
+        proporciones de volumen en las reacciones, vapor de agua en el gas
+      </li>
+      <li>
+        R. Williams (2016): 1811: Amadeo Avogadro Enumerated the Molecular World. APS News (en
+        inglés).
+        <a href="https://aps.org/publications/apsnews/201602/physicshistory.cfm">aps.org</a>
+        Avogadro y las moléculas
+      </li>
+      <li>
+        Wikipedia (en inglés): <a href="https://en.wikipedia.org/wiki/Eudiometer">Eudiometer</a>,
+        <a href="https://en.wikipedia.org/wiki/Gay-Lussac%27s_law">Gay-Lussac’s law</a>, también
+        los volúmenes al formarse agua,
+        <a href="https://en.wikipedia.org/wiki/Oxyhydrogen">Oxyhydrogen</a>,
+        <a href="https://en.wikipedia.org/wiki/Glowing_splint_test">Glowing splint test</a>,
+        <a href="https://en.wikipedia.org/wiki/Atmosphere_of_Earth">Atmosphere of Earth</a>,
+        <a href="https://en.wikipedia.org/wiki/Hydrogen">Hydrogen</a>,
+        <a href="https://en.wikipedia.org/wiki/Hydrogen_chloride">Hydrogen chloride</a>,
+        <a href="https://en.wikipedia.org/wiki/Chlorine">Chlorine</a>,
+        <a href="https://en.wikipedia.org/wiki/Mercury_(element)">Mercury</a>,
+        <a href="https://en.wikipedia.org/wiki/Mercury(II)_chloride">Mercury(II) chloride</a>,
+        <a href="https://en.wikipedia.org/wiki/Absolute_zero">Absolute zero</a>, también Amontons
+      </li>
+      <li>
+        Wikipedia (en alemán): <a href="https://de.wikipedia.org/wiki/Eudiometer">Eudiometer</a>,
+        <a href="https://de.wikipedia.org/wiki/Chlorknallgas">Chlorknallgas</a>, mezcla de
+        hidrógeno y cloro, <a href="https://de.wikipedia.org/wiki/Chlor">Chlor</a>, también
+        solubilidad en agua, <a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">Absoluter
+        Nullpunkt</a>, cero absoluto
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2020–2026 A. Untergasser
+      &middot; <a href="../index.html">Simulación</a>
+      &middot; <a href="../about/es.html">Fundamentos</a>
+      &middot; <a href="../legal/impressum.html">Aviso legal</a>
+      &middot; <a href="../legal/privacy.html">Privacidad</a>
+    </footer>
+
+  </main>
+</body>
+</html>

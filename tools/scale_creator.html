@@ -1,40 +1,38 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Tool for Scale</title>
-    <meta name="description" content="Tool for Scale.">
-    <meta charset="utf-8">
-  </head>
-  <body>
-     <textarea id="filler" rows="60" cols="150">
-     </textarea> 
-     
-    <script>
-    var ret = "";
-    for (var i = 1 ; i <= 60 ; i++) {
-        if (i % 4 == 0) {
-             ret += '    <line\n';
-             ret += '       style="stroke:#000000;stroke-width:0.4"\n';
-             ret += '       x1="7"\n';
-             ret += '       y1="' + i * 2.5 + '"\n';
-             ret += '       x2="12"\n';
-             ret += '       y2="' + i * 2.5 + '"  />\n';
-             ret += '    <text\n';
-             ret += '       style="font-style:normal;font-weight:normal;font-size:5.5px;font-family:sans-serif;direction:rtl;fill:#000000;stroke:none;"\n';
-             ret += '       x="6.5"\n';
-             ret += '       y="' + (i * 2.5 + 1.5) + '">' + i * 0.25 + '</text>\n';
-        } else {
-             ret += '    <line\n';
-             ret += '       style="stroke:#000000;stroke-width:0.15"\n';
-             ret += '       x1="7"\n';
-             ret += '       y1="' + i * 2.5 + '"\n';
-             ret += '       x2="10"\n';
-             ret += '       y2="' + i * 2.5 + '"  />\n';
-        }
-    
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scale creator - Eudiometer</title>
+  <meta name="description" content="Writes the marks of the scale in eudiometer.svg.">
+</head>
+
+<body>
+  <h1>Scale creator</h1>
+  <p>
+    <label for="scale">Marks and numbers for the group "scale" in eudiometer.svg:</label>
+  </p>
+  <textarea id="scale" rows="60" cols="100" readonly></textarea>
+
+  <script>
+    const VOLUME = 15;            // ml at the end of the scale
+    const MARKS_PER_ML = 4;       // a mark every 0.25 ml
+    const UNITS_PER_ML = 10;      // 1 ml is 10 units high in the drawing
+
+    const lines = [];
+    for (let mark = 1; mark <= VOLUME * MARKS_PER_ML; mark += 1) {
+      const y = mark * UNITS_PER_ML / MARKS_PER_ML;
+      const isLong = mark % MARKS_PER_ML === 0;
+      if (isLong) {
+        const volume = mark / MARKS_PER_ML;
+        lines.push(`      <line x1="7" y1="${y}" x2="12" y2="${y}" stroke-width="0.4" />`);
+        lines.push(`      <text x="6.5" y="${y + 1.5}" stroke="none">${volume}</text>`);
+      } else {
+        lines.push(`      <line x1="7" y1="${y}" x2="10" y2="${y}" />`);
+      }
     }
-    document.getElementById("filler").value = ret;
-    </script>
-     
-  </body>
+    document.getElementById('scale').value = lines.join('\n') + '\n';
+  </script>
+</body>
 </html>

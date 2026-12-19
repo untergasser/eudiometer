@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentos - Eudiómetro</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Idioma">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es" aria-current="page">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>El eudiómetro</h1>
+
+    <h2>¿Qué es un eudiómetro?</h2>
+    <p>
+      Un <strong>eudiómetro</strong> es un tubo de vidrio con escala. Está cerrado por arriba y su
+      extremo inferior está en un líquido, agua o mercurio. Los gases se acumulan en la parte
+      superior del tubo, y la escala muestra su volumen. Entre dos hilos metálicos del extremo
+      superior salta una chispa que enciende los gases. El cambio de volumen indica cuánto gas ha
+      reaccionado o se ha formado.
+    </p>
+    <p>
+      El nombre viene de la palabra griega <i lang="grc-Latn">eúdios</i>, sereno o templado: en el
+      siglo XVIII se usaba el aparato para comprobar la calidad del aire, es decir, cuánto oxígeno
+      contiene. Lo inventó Marsilio Landriani. Alessandro Volta construyó un eudiómetro con chispa
+      eléctrica, y Henry Cavendish determinó en 1785 con un eudiómetro la proporción de oxígeno en
+      el aire.
+    </p>
+
+    <h2>Hidrógeno y oxígeno</h2>
+    <p>
+      El hidrógeno y el oxígeno reaccionan, forman agua y liberan energía: 2&nbsp;H₂ + O₂ →
+      2&nbsp;H₂O. Una mezcla de los dos gases se llama <strong>gas detonante</strong>. Explota en
+      cuanto se enciende en un punto. Si hay demasiado de uno de los gases, sobra el exceso.
+    </p>
+
+    <h2>Los gases reaccionan en proporciones sencillas</h2>
+    <p>
+      Joseph Louis Gay-Lussac anunció en 1808: cuando los gases reaccionan entre sí, sus volúmenes
+      están en una proporción de números enteros pequeños. 2 volúmenes de hidrógeno y 1 volumen de
+      oxígeno dan 2 volúmenes de vapor de agua.
+    </p>
+    <p>
+      Amedeo Avogadro lo explicó en 1811 con partículas: volúmenes iguales de todos los gases
+      contienen el mismo número de partículas a la misma temperatura y la misma presión
+      (<strong>ley de Avogadro</strong>). Una partícula de oxígeno basta, pues, para dos
+      partículas de agua. De ello dedujo que las partículas de hidrógeno y de oxígeno son
+      <strong>moléculas</strong> de dos átomos, H₂ y O₂.
+    </p>
+
+    <h2>Hidrógeno y cloro</h2>
+    <p>
+      También una mezcla de hidrógeno y cloro es explosiva. Basta la luz o el calor para que
+      reaccione y forme cloruro de hidrógeno: H₂ + Cl₂ → 2&nbsp;HCl. Los dos gases reaccionan en
+      la proporción 1&nbsp;:&nbsp;1. El cloruro de hidrógeno se disuelve muy bien en agua, a
+      20&nbsp;°C unos 720&nbsp;g en un litro. La disolución se llama ácido clorhídrico.
+    </p>
+
+    <h2>Gases y temperatura</h2>
+    <p>
+      Si la presión no cambia, el volumen de un gas crece de manera uniforme con la temperatura.
+      Hacia 1700, Guillaume Amontons dedujo de mediciones con aire que debe existir una
+      temperatura mínima. Este <strong>cero absoluto</strong> está a −273,15&nbsp;°C. Allí empieza
+      la escala Kelvin. Medidos en kelvin, el volumen y la temperatura son proporcionales: el
+      doble de temperatura significa el doble de volumen.
+    </p>
+
+    <h2>El aparato</h2>
+    <p>
+      En el centro está el eudiómetro, con la abertura hacia abajo, en agua o mercurio. Caben en
+      él 20&nbsp;ml; la escala llega hasta 15&nbsp;ml. De la botella izquierda sale hidrógeno; de
+      la derecha, oxígeno o cloro. El botón rojo con el rayo enciende los gases; la llave superior
+      los deja salir del tubo. El mercurio no hierve hasta los 357&nbsp;°C. Por eso, con él se
+      puede calentar el tubo hasta 350&nbsp;°C. El cloro ataca el mercurio; no se pueden elegir
+      los dos juntos.
+    </p>
+    <p>
+      El experimento está en marcha desde el principio. «Pausa» lo detiene; un segundo clic o
+      «Iniciar» lo continúa. «Detener» vacía el tubo y cierra las llaves; el gas, el líquido y la
+      temperatura siguen como estaban ajustados. El botón con la flecha circular pregunta primero
+      y después devuelve todo al inicio.
+    </p>
+
+    <h2>Cómo calcula la simulación</h2>
+    <ul>
+      <li>
+        El tiempo avanza en pasos de 40 milisegundos. En cada paso, la simulación calcula qué
+        ocurre con las burbujas, los gases del tubo y la temperatura.
+      </li>
+      <li>
+        Las dos botellas siguen las mismas reglas. Lo que hace un gas depende solo de su tipo: qué
+        color tiene, con cuánto hidrógeno reacciona y qué se forma.
+      </li>
+      <li>
+        De una botella abierta salen 0,25&nbsp;ml de gas por segundo. Suben en burbujas. El tamaño
+        de una burbuja y su camino dependen un poco del azar. Solo cuando llega arriba forma parte
+        del gas del tubo. La llave superior deja salir 1&nbsp;ml por segundo.
+      </li>
+      <li>
+        Al encender, los gases reaccionan hasta que uno se agota: 2 volúmenes de hidrógeno con 1
+        volumen de oxígeno, o 1 volumen de hidrógeno con 1 volumen de cloro.
+      </li>
+      <li>
+        Para cada gas, la simulación recuerda el volumen que tiene a 20&nbsp;°C. El volumen a otra
+        temperatura lo calcula con el factor (273 + temperatura en °C) / 293.
+      </li>
+      <li>
+        El agua formada es líquida hasta 100&nbsp;°C y no cuenta como gas. Por encima es vapor,
+        tanto como hidrógeno se consumió.
+      </li>
+      <li>El gas que ya no cabe en el tubo escapa por abajo.</li>
+      <li>
+        La calefacción funciona como la de un horno: se enciende cuando hace demasiado frío y se
+        apaga cuando hace demasiado calor. Por eso la temperatura siempre oscila un poco. Nunca
+        baja de 20&nbsp;°C, porque la calefacción no puede enfriar.
+      </li>
+    </ul>
+
+    <h2>Simplificaciones</h2>
+    <ul>
+      <li>
+        Los gases no se disuelven nada o se disuelven del todo: el hidrógeno, el oxígeno y el
+        cloro se quedan en el tubo; el cloruro de hidrógeno desaparece enseguida en el agua. En
+        realidad también se disuelve una parte del cloro.
+      </li>
+      <li>
+        Por debajo de 100&nbsp;°C, el gas no contiene vapor de agua. En realidad, el gas sobre el
+        agua siempre es húmedo. Pero a 20&nbsp;°C el vapor de agua solo aporta algo más del
+        2&nbsp;por ciento de la presión.
+      </li>
+      <li>Toda el agua se evapora o se condensa de una vez, exactamente a 100&nbsp;°C.</li>
+      <li>
+        La presión en el tubo es siempre la misma. En realidad depende de la altura del líquido en
+        el tubo. Por eso, en el laboratorio se iguala la altura dentro y fuera antes de leer.
+      </li>
+      <li>
+        El gas sale por la llave superior y el líquido sube. En realidad, el líquido está más alto
+        en el tubo que en la cubeta: por la llave abierta entraría aire, y el líquido bajaría.
+        Habría que aspirar el gas.
+      </li>
+      <li>
+        El mercurio no se evapora en la simulación. En realidad, el vapor de mercurio tiene ya a
+        250&nbsp;°C alrededor de una décima parte de la presión del aire, y a 300&nbsp;°C
+        alrededor de un tercio. El gas necesitaría entonces una vez y media el espacio.
+      </li>
+      <li>
+        Cualquier mezcla reacciona si se pueden consumir al menos 0,3&nbsp;ml de hidrógeno. El gas
+        detonante real solo arde si contiene entre un 4 y un 95&nbsp;por ciento de hidrógeno,
+        aproximadamente.
+      </li>
+      <li>
+        El hidrógeno y el cloro solo reaccionan cuando salta la chispa. En realidad basta la luz.
+      </li>
+      <li>
+        La explosión no calienta el tubo. La llama y el destello solo muestran que los gases
+        reaccionan; su tamaño no está calculado.
+      </li>
+      <li>
+        El hidrógeno y el oxígeno son incoloros. Se dibujan en blanco para que se vea el gas en el
+        tubo.
+      </li>
+      <li>
+        Trabajar con gas detonante, cloro y mercurio caliente es peligroso. El vapor de mercurio
+        es tóxico y daña el cerebro, los riñones y los pulmones; también el cloro es tóxico. En la
+        simulación no puede pasar nada.
+      </li>
+    </ul>
+
+    <h2>Fuentes</h2>
+    <ul>
+      <li>
+        OpenStax: Chemistry 2e (en inglés).
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">9.2</a>
+        volumen y temperatura, ley de Avogadro,
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions">9.3</a>
+        proporciones de volumen en las reacciones, vapor de agua en el gas, altura del líquido
+      </li>
+      <li>
+        R. Williams (2016): 1811: Amadeo Avogadro Enumerated the Molecular World. APS News (en
+        inglés).
+        <a href="https://aps.org/publications/apsnews/201602/physicshistory.cfm">aps.org</a>
+      </li>
+      <li>
+        Wikipedia: «Eudiometer», historia y nombre.
+        <a href="https://en.wikipedia.org/wiki/Eudiometer">en.wikipedia.org</a> (en inglés),
+        <a href="https://de.wikipedia.org/wiki/Eudiometer">de.wikipedia.org</a> (en alemán)
+      </li>
+      <li>
+        Wikipedia: «Gay-Lussac’s law», sección sobre las proporciones de volumen (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Gay-Lussac%27s_law">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Oxyhydrogen», mezclas que arden (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Oxyhydrogen">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Chlorknallgas», mezcla de hidrógeno y cloro (en alemán).
+        <a href="https://de.wikipedia.org/wiki/Chlorknallgas">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Chlor», solubilidad y toxicidad del cloro (en alemán).
+        <a href="https://de.wikipedia.org/wiki/Chlor">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Hydrogen chloride», solubilidad (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Hydrogen_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Mercury (element)», punto de ebullición, presión de vapor y toxicidad (en
+        inglés). <a href="https://en.wikipedia.org/wiki/Mercury_(element)">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Mercury(II) chloride», reacción del cloro con el mercurio (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Mercury(II)_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Vapor pressure of water» (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Vapor_pressure_of_water">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Absolute zero», historia (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Absolute_zero">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Absoluter Nullpunkt», valor del cero absoluto (en alemán).
+        <a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">de.wikipedia.org</a>
+      </li>
+    </ul>
+
+    <h2>Agradecimiento</h2>
+    <p>Muchas gracias a L. Weyrauch por su ayuda en la concepción.</p>
+
+    <footer>
+      &copy; 2020–2026 A. Untergasser
+      &middot; <a href="../index.html">Simulación</a>
+      &middot; <a href="../tutorial/es.html">Tutorial</a>
+      &middot; <a href="../legal/impressum.html">Aviso legal</a>
+      &middot; <a href="../legal/privacy.html">Privacidad</a>
+    </footer>
+
+  </main>
+</body>
+</html>

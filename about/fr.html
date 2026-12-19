@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contexte - Eudiomètre</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Langue">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr" aria-current="page">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>L’eudiomètre</h1>
+
+    <h2>Qu’est-ce qu’un eudiomètre&nbsp;?</h2>
+    <p>
+      Un <strong>eudiomètre</strong> est un tube de verre gradué. Il est fermé en haut, et son
+      extrémité inférieure plonge dans un liquide, de l’eau ou du mercure. Les gaz s’accumulent en
+      haut du tube, et la graduation indique leur volume. Entre deux fils métalliques à
+      l’extrémité supérieure jaillit une étincelle qui enflamme les gaz. Le changement de volume
+      indique combien de gaz a réagi ou s’est formé.
+    </p>
+    <p>
+      Le nom vient du mot grec <i lang="grc-Latn">eúdios</i>, serein ou doux&nbsp;: au XVIIIe
+      siècle, on utilisait l’appareil pour savoir si l’air est bon, c’est-à-dire combien d’oxygène
+      il contient. Il a été inventé par Marsilio Landriani. Alessandro Volta construisit un
+      eudiomètre à étincelle électrique, et en 1785, Henry Cavendish détermina avec un eudiomètre
+      la part d’oxygène dans l’air.
+    </p>
+
+    <h2>Hydrogène et oxygène</h2>
+    <p>
+      L’hydrogène et l’oxygène réagissent en formant de l’eau et en libérant de l’énergie&nbsp;:
+      2&nbsp;H₂ + O₂ → 2&nbsp;H₂O. Un mélange des deux gaz s’appelle <strong>mélange
+      tonnant</strong>. Il explose dès qu’on l’enflamme en un point. S’il y a trop de l’un des
+      gaz, l’excès reste.
+    </p>
+
+    <h2>Les gaz réagissent dans des proportions simples</h2>
+    <p>
+      Joseph Louis Gay-Lussac annonça en 1808&nbsp;: quand des gaz réagissent entre eux, leurs
+      volumes sont dans un rapport de petits nombres entiers. 2 volumes d’hydrogène et 1 volume
+      d’oxygène donnent 2 volumes de vapeur d’eau.
+    </p>
+    <p>
+      Amedeo Avogadro l’expliqua en 1811 par des particules&nbsp;: des volumes égaux de tous les
+      gaz contiennent le même nombre de particules à la même température et à la même pression
+      (<strong>loi d’Avogadro</strong>). Une particule d’oxygène suffit donc pour deux particules
+      d’eau. Il en conclut que les particules d’hydrogène et d’oxygène sont des
+      <strong>molécules</strong> de deux atomes, H₂ et O₂.
+    </p>
+
+    <h2>Hydrogène et chlore</h2>
+    <p>
+      Un mélange d’hydrogène et de chlore est lui aussi explosif. La lumière ou la chaleur suffit
+      pour qu’il réagisse en formant du chlorure d’hydrogène&nbsp;: H₂ + Cl₂ → 2&nbsp;HCl. Les
+      deux gaz réagissent dans la proportion 1&nbsp;:&nbsp;1. Le chlorure d’hydrogène se dissout
+      très bien dans l’eau, à 20&nbsp;°C environ 720&nbsp;g dans un litre. La solution s’appelle
+      acide chlorhydrique.
+    </p>
+
+    <h2>Gaz et température</h2>
+    <p>
+      Tant que la pression reste la même, le volume d’un gaz augmente régulièrement avec la
+      température. Vers 1700, Guillaume Amontons conclut de mesures avec de l’air qu’il doit
+      exister une température minimale. Ce <strong>zéro absolu</strong> se trouve à
+      −273,15&nbsp;°C. C’est là que commence l’échelle Kelvin. Mesurés en kelvins, le volume et la
+      température sont proportionnels&nbsp;: une température double signifie un volume double.
+    </p>
+
+    <h2>L’appareil</h2>
+    <p>
+      Au milieu se trouve l’eudiomètre, l’ouverture vers le bas, dans l’eau ou le mercure. Il
+      contient 20&nbsp;ml, la graduation va jusqu’à 15&nbsp;ml. De la bouteille de gauche sort de
+      l’hydrogène, de celle de droite de l’oxygène ou du chlore. Le bouton rouge avec l’éclair
+      enflamme les gaz, le robinet du haut les laisse sortir du tube. Le mercure ne bout qu’à
+      357&nbsp;°C. C’est pourquoi on peut chauffer le tube avec lui, jusqu’à 350&nbsp;°C. Le
+      chlore attaque le mercure&nbsp;; on ne peut pas choisir les deux ensemble.
+    </p>
+    <p>
+      L’expérience est en marche dès le début. «&nbsp;Pause&nbsp;» la suspend&nbsp;; un deuxième
+      clic ou «&nbsp;Démarrer&nbsp;» la relance. «&nbsp;Arrêter&nbsp;» vide le tube et ferme les
+      robinets&nbsp;; le gaz, le liquide et la température restent réglés. Le bouton à la flèche
+      circulaire demande d’abord une confirmation, puis remet tout au départ.
+    </p>
+
+    <h2>Comment la simulation calcule</h2>
+    <ul>
+      <li>
+        Le temps avance par pas de 40 millisecondes. À chaque pas, la simulation calcule ce qui
+        arrive aux bulles, aux gaz dans le tube et à la température.
+      </li>
+      <li>
+        Les deux bouteilles suivent les mêmes règles. Ce que fait un gaz ne dépend que de son
+        type&nbsp;: quelle couleur il a, avec combien d’hydrogène il réagit et ce qui se forme.
+      </li>
+      <li>
+        D’une bouteille ouverte sortent 0,25&nbsp;ml de gaz par seconde. Ils montent en bulles. La
+        taille d’une bulle et son chemin dépendent un peu du hasard. Ce n’est qu’en arrivant en
+        haut qu’elle fait partie du gaz dans le tube. Le robinet du haut laisse sortir 1&nbsp;ml
+        par seconde.
+      </li>
+      <li>
+        À l’allumage, les gaz réagissent jusqu’à ce que l’un d’eux soit épuisé&nbsp;: 2 volumes
+        d’hydrogène avec 1 volume d’oxygène, ou 1 volume d’hydrogène avec 1 volume de chlore.
+      </li>
+      <li>
+        Pour chaque gaz, la simulation retient le volume qu’il a à 20&nbsp;°C. Elle calcule le
+        volume à une autre température avec le facteur (273 + température en °C) / 293.
+      </li>
+      <li>
+        L’eau formée est liquide jusqu’à 100&nbsp;°C et ne compte pas comme gaz. Au-dessus, c’est
+        de la vapeur, autant que d’hydrogène consommé.
+      </li>
+      <li>Le gaz qui n’entre plus dans le tube s’échappe en bas.</li>
+      <li>
+        Le chauffage fonctionne comme celui d’un four&nbsp;: il s’allume quand il fait trop froid
+        et s’éteint quand il fait trop chaud. C’est pourquoi la température oscille toujours un
+        peu. Elle ne descend jamais au-dessous de 20&nbsp;°C, car le chauffage ne peut pas
+        refroidir.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        Les gaz ne se dissolvent pas du tout ou entièrement&nbsp;: l’hydrogène, l’oxygène et le
+        chlore restent dans le tube, le chlorure d’hydrogène disparaît aussitôt dans l’eau. En
+        réalité, une partie du chlore se dissout aussi.
+      </li>
+      <li>
+        Au-dessous de 100&nbsp;°C, le gaz ne contient pas de vapeur d’eau. En réalité, un gaz
+        au-dessus de l’eau est toujours humide. Mais à 20&nbsp;°C, la vapeur d’eau ne contribue
+        que pour un peu plus de 2&nbsp;pour cent à la pression.
+      </li>
+      <li>Toute l’eau s’évapore ou se condense d’un coup, exactement à 100&nbsp;°C.</li>
+      <li>
+        La pression dans le tube est toujours la même. En réalité, elle dépend de la hauteur du
+        liquide dans le tube. Au laboratoire, on égalise donc les niveaux à l’intérieur et à
+        l’extérieur avant de lire.
+      </li>
+      <li>
+        Le gaz sort par le robinet du haut, et le liquide monte. En réalité, le liquide est plus
+        haut dans le tube que dans la cuve&nbsp;: de l’air entrerait par le robinet ouvert, et il
+        descendrait. Il faudrait aspirer le gaz.
+      </li>
+      <li>
+        Le mercure ne s’évapore pas dans la simulation. En réalité, la vapeur de mercure atteint
+        déjà à 250&nbsp;°C environ un dixième de la pression de l’air, et à 300&nbsp;°C environ un
+        tiers. Le gaz aurait alors besoin d’une fois et demie la place.
+      </li>
+      <li>
+        Tout mélange réagit si au moins 0,3&nbsp;ml d’hydrogène peuvent être consommés. Un vrai
+        mélange tonnant ne brûle que s’il contient environ 4 à 95&nbsp;pour cent d’hydrogène.
+      </li>
+      <li>
+        L’hydrogène et le chlore ne réagissent que lorsque l’étincelle jaillit. En réalité, la
+        lumière suffit.
+      </li>
+      <li>
+        L’explosion ne chauffe pas le tube. La flamme et l’éclair montrent seulement que les gaz
+        réagissent&nbsp;; leur taille n’est pas calculée.
+      </li>
+      <li>
+        L’hydrogène et l’oxygène sont incolores. Ils sont dessinés en blanc pour qu’on voie le gaz
+        dans le tube.
+      </li>
+      <li>
+        Travailler avec du mélange tonnant, du chlore et du mercure chaud est dangereux. La vapeur
+        de mercure est toxique et abîme le cerveau, les reins et les poumons&nbsp;; le chlore est
+        toxique lui aussi. Dans la simulation, rien ne peut arriver.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax&nbsp;: Chemistry 2e (en anglais).
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">9.2</a>
+        volume et température, loi d’Avogadro,
+        <a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions">9.3</a>
+        proportions des volumes dans les réactions, vapeur d’eau dans le gaz, hauteur du liquide
+      </li>
+      <li>
+        R. Williams (2016)&nbsp;: 1811: Amadeo Avogadro Enumerated the Molecular World. APS News
+        (en anglais).
+        <a href="https://aps.org/publications/apsnews/201602/physicshistory.cfm">aps.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Eudiometer&nbsp;», histoire et nom.
+        <a href="https://en.wikipedia.org/wiki/Eudiometer">en.wikipedia.org</a> (en anglais),
+        <a href="https://de.wikipedia.org/wiki/Eudiometer">de.wikipedia.org</a> (en allemand)
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Gay-Lussac’s law&nbsp;», section sur les proportions des volumes
+        (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Gay-Lussac%27s_law">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Oxyhydrogen&nbsp;», mélanges qui brûlent (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Oxyhydrogen">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Chlorknallgas&nbsp;», mélange d’hydrogène et de chlore (en
+        allemand). <a href="https://de.wikipedia.org/wiki/Chlorknallgas">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Chlor&nbsp;», solubilité et toxicité du chlore (en allemand).
+        <a href="https://de.wikipedia.org/wiki/Chlor">de.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Hydrogen chloride&nbsp;», solubilité (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Hydrogen_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Mercury (element)&nbsp;», point d’ébullition, pression de vapeur
+        et toxicité (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Mercury_(element)">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Mercury(II) chloride&nbsp;», réaction du chlore avec le mercure
+        (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Mercury(II)_chloride">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Vapor pressure of water&nbsp;» (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Vapor_pressure_of_water">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Absolute zero&nbsp;», histoire (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Absolute_zero">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia&nbsp;: «&nbsp;Absoluter Nullpunkt&nbsp;», valeur du zéro absolu (en allemand).
+        <a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">de.wikipedia.org</a>
+      </li>
+    </ul>
+
+    <h2>Remerciements</h2>
+    <p>Un grand merci à L. Weyrauch pour son aide à la conception.</p>
+
+    <footer>
+      &copy; 2020–2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../tutorial/fr.html">Tutoriel</a>
+      &middot; <a href="../legal/impressum.html">Mentions légales</a>
+      &middot; <a href="../legal/privacy.html">Confidentialité</a>
+    </footer>
+
+  </main>
+</body>
+</html>

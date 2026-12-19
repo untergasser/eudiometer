@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教程 - 量气管</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="语言">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans" aria-current="page">中文</a>
+    </nav>
+
+    <h1>教程：量气管中的气体</h1>
+    <p>本教程通过 8 个小实验带你了解这个模拟：先认识装置，再研究氢气与氧气、氢气与氯气的反应，最后寻找绝对零度。最好先自己测量并完成练习，然后再展开结果。</p>
+    <ul>
+      <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边，或者在两个标签页之间切换。</li>
+      <li>每个实验都从<strong>重置</strong>开始，即控制面板中带圆形箭头的按钮。之后管内没有气体，实验已在运行。</li>
+      <li>自己测得的数值可以与结果略有不同。刻度大约可以读到 0.1&nbsp;ml，而且气体的通入量无法控制得完全准确。</li>
+      <li>点燃时会发出爆鸣声，页面会短暂闪黄。如果房间里还有别人，请先把音量调小。</li>
+      <li>标有<span class="level">拓展</span>的部分较难，可以跳过。</li>
+    </ul>
+
+    <nav class="contents" aria-label="目录">
+      <p>第 1 部分：装置</p>
+      <ul>
+        <li><a href="#apparatus">1 量气管</a></li>
+      </ul>
+      <p>第 2 部分：氢气与氧气</p>
+      <ul>
+        <li><a href="#oxyhydrogen">2 爆鸣气反应</a></li>
+        <li><a href="#ratio">3 按什么比例？</a></li>
+        <li><a href="#rest">4 剩下的是哪种气体？</a></li>
+      </ul>
+      <p>第 3 部分：气态的水</p>
+      <ul>
+        <li><a href="#steam">5 水蒸气</a></li>
+        <li><a href="#particles">6 从体积到粒子</a></li>
+      </ul>
+      <p>第 4 部分：氢气与氯气</p>
+      <ul>
+        <li><a href="#hydrogen-chloride">7 氯化氢</a></li>
+      </ul>
+      <p>第 5 部分：气体与温度</p>
+      <ul>
+        <li><a href="#heating">8 给气体加热</a></li>
+        <li><a href="#absolute-zero">9 绝对零度</a></li>
+        <li><a href="#limits">10 模型的局限</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>第 1 部分：装置</h2>
+
+    <h3 id="apparatus">1 量气管</h3>
+    <p>这里的<strong>量气管</strong>（英文 eudiometer）是一根带刻度的玻璃管，可以在其中测量和点燃气体。它开口朝下立在水槽中，开始时管内充满液体。从下方通入的气体形成气泡上升，聚集在顶部，把液体向下压出玻璃管。刻度显示管内有多少气体。</p>
+    <figure>
+      <svg viewBox="0 0 620 316" role="img" aria-label="
+        实验示意图。一根玻璃管开口朝下立在盛水的水槽中，管的上部有气体。软管从两个气瓶通到管的下方。管的左侧是点火装置，顶部有一个阀门。字母 A 到 E 标在下表所列的部件旁。">
+        <rect x="30" y="296" width="560" height="12" fill="#604020" />
+        <!-- Gas bottles -->
+        <path fill="#ff0000" stroke="#222222" d="
+          M 70 296 V 186 C 70 162, 86 160, 86 150 H 114 C 114 160, 130 162, 130 186 V 296 Z" />
+        <path fill="#0000ff" stroke="#222222" d="
+          M 490 296 V 186 C 490 162, 506 160, 506 150 H 534 C 534 160, 550 162, 550 186 V 296 Z" />
+        <text class="bottle" x="100" y="240">H<tspan dy="5" font-size="14">2</tspan></text>
+        <text class="bottle" x="520" y="240">O<tspan dy="5" font-size="14">2</tspan></text>
+        <!-- Basin and tube: water below, gas above -->
+        <rect x="216" y="222" width="188" height="74" fill="#80bfff" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="M 216 204 V 296 H 404 V 204" />
+        <rect x="296" y="110" width="28" height="148" fill="#80bfff" />
+        <rect x="296" y="44" width="28" height="66" fill="#ffffff" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="
+          M 296 44 V 258 M 324 44 V 258" />
+        <path fill="none" stroke="#222222" d="
+          M 304 62 h 12 M 304 80 h 12 M 304 98 h 12 M 304 116 h 12 M 304 134 h 12
+          M 304 152 h 12 M 304 170 h 12 M 304 188 h 12" />
+        <rect x="284" y="30" width="52" height="14" fill="#996633" stroke="#222222" />
+        <path fill="none" stroke="#222222" stroke-width="2" d="M 310 30 V 12 M 300 16 H 320" />
+        <!-- Ignition -->
+        <rect x="170" y="58" width="76" height="40" fill="#ffffff" stroke="#222222" />
+        <rect x="180" y="66" width="36" height="24" fill="#ff0000" stroke="#222222" />
+        <path fill="#000000" d="M 199 69 l -6 10 h 5 l -3 9 l 9 -12 h -5 l 4 -7 Z" />
+        <path fill="none" stroke="#222222" stroke-width="1.5" d="
+          M 236 72 H 268 V 36 H 304 V 50 M 236 84 H 276 V 40 H 316 V 50" />
+        <!-- Taps and hoses -->
+        <path fill="none" stroke="#cc5400" stroke-width="5" d="
+          M 100 138 H 156 C 190 138, 190 280, 262 280 C 284 280, 292 276, 300 270
+          M 520 138 H 464 C 430 138, 430 280, 358 280 C 336 280, 328 276, 320 270" />
+        <path fill="none" stroke="#222222" stroke-width="4" d="M 100 150 V 136 M 520 150 V 136" />
+        <rect x="134" y="126" width="6" height="24" fill="#ffffff" stroke="#222222" />
+        <rect x="480" y="126" width="6" height="24" fill="#ffffff" stroke="#222222" />
+        <!-- Letters -->
+        <text class="letter" x="137" y="116" text-anchor="middle">A</text>
+        <text class="letter" x="483" y="116" text-anchor="middle">B</text>
+        <text class="letter" x="208" y="50" text-anchor="middle">C</text>
+        <text class="letter" x="332" y="20">D</text>
+        <text class="letter" x="334" y="130">E</text>
+      </svg>
+      <figcaption>图 1：实验装置。点击阀门和点火按钮即可操作。</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr><th scope="col">部件</th><th scope="col">作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A：左侧气瓶的阀门</td><td>让氢气进入管内</td></tr>
+        <tr><td>B：右侧气瓶的阀门</td><td>让氧气或氯气进入管内</td></tr>
+        <tr><td>C：点火，带闪电的红色按钮</td><td>在管的顶部产生电火花</td></tr>
+        <tr><td>D：顶部阀门</td><td>放出管内的气体</td></tr>
+        <tr><td>E：刻度</td><td>显示气体的体积，单位为毫升（ml）</td></tr>
+      </tbody>
+    </table>
+    <p>气瓶上标明了所装的气体：H₂ 氢气，O₂ 氧气，Cl₂ 氯气。小小的 2 是什么意思，第 3 部分会说明。</p>
+    <p>在控制面板中选择右侧气瓶的气体和水槽中的液体。之后玻璃管是空的，也就是管内没有气体。“停止”（正方形）也会排空管内气体并关闭所有阀门；按“开始”（三角形）继续。</p>
+    <p>刻度的零点在顶部，因为气体聚集在那里。读数时看气体与液体的交界处。相邻两条短刻度线之间是 0.25&nbsp;ml；在它们之间需要估读。</p>
+
+    <section class="task" id="task-1">
+      <h4>练习 1：读刻度</h4>
+      <figure>
+        <svg viewBox="0 0 620 196" role="img" aria-label="
+          玻璃管的一段，从上到下标有数字 3、4 和 5。两个数字之间有三条短刻度线。上面是气体，下面是水。交界处位于 4 下方的第一条短刻度线。">
+          <rect x="250" y="12" width="90" height="96" fill="#ffffff" />
+          <rect x="250" y="108" width="90" height="76.8"
+                fill="#80bfff" />
+          <path class="axis" d="M 250 12 V 184.8 M 340 12 V 184.8" />
+          <path class="axis" d="M 274 28 h 34 M 274 92 h 34 M 274 156 h 34" />
+          <path class="axis" d="
+            M 274 44 h 18 M 274 60 h 18 M 274 76 h 18 M 274 108 h 18 M 274 124 h 18
+            M 274 140 h 18 M 274 172 h 18" />
+          <text x="268" y="33" text-anchor="end">3</text>
+          <text x="268" y="97" text-anchor="end">4</text>
+          <text x="268" y="161" text-anchor="end">5</text>
+          <text x="356" y="65">气体</text>
+          <text x="356" y="151.4">水</text>
+        </svg>
+        <figcaption>图 2：刻度的一部分。</figcaption>
+      </figure>
+      <p>管内有多少气体？</p>
+      <details>
+        <summary>答案</summary>
+        <p>交界处在 4 下方一条短刻度线处。数值向下增大，所以是 4.25&nbsp;ml，而不是 3.75&nbsp;ml。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>实验 1：通入气体并读数</h4>
+      <p><strong>准备：</strong>重置。</p>
+      <ol>
+        <li>打开左侧气瓶的阀门。气体一到达 2，就关闭阀门。</li>
+        <li>等到不再有气泡上升，读出体积。</li>
+        <li>打开顶部阀门，直到管内没有气体，再关闭。</li>
+        <li>重复全部步骤，但等气体到达 10 时才关闭气瓶的阀门。</li>
+      </ol>
+      <ol class="questions">
+        <li>最后管内有多少气体？为什么比关闭阀门时多？</li>
+        <li>为什么第二次关闭后补充进来的气体较少？</li>
+        <li>怎样尽可能准确地通入 6&nbsp;ml？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>2&nbsp;ml 变成约 3.3&nbsp;ml，10&nbsp;ml 变成约 10.7&nbsp;ml。阀门关闭时，还有气泡在上升途中，它们之后才到达顶部。</p>
+        <p>第二次时，管内的气体已经向下延伸了很远。气泡的路程较短，途中的气泡也较少。</p>
+        <p>要得到 6&nbsp;ml，就提前 1&nbsp;ml 多一点关闭阀门，等待，然后少量多次地补足。每次都要等不再有气泡上升时才读数。</p>
+      </details>
+    </section>
+
+
+    <h2>第 2 部分：氢气与氧气</h2>
+
+    <h3 id="oxyhydrogen">2 爆鸣气反应</h3>
+    <p>氢气与氧气反应生成水，同时放出大量能量。这两种气体的混合物称为<strong>爆鸣气</strong>：只要一个火花，它就会一下子全部反应。因此只能在老师的指导下用真正的爆鸣气做实验。</p>
+    <p>氢气 + 氧气 → 水</p>
+
+    <section class="experiment" id="experiment-2">
+      <h4>实验 2：点燃</h4>
+      <p><strong>准备：</strong>重置。</p>
+      <ol>
+        <li>通入约 4&nbsp;ml 氢气（左侧气瓶）并点燃。</li>
+        <li>按“停止”，再按“开始”。通入约 4&nbsp;ml 氧气（右侧气瓶）并点燃。</li>
+        <li>在氧气中加入约 4&nbsp;ml 氢气，读出体积。点燃后再次读数。</li>
+      </ol>
+      <ol class="questions">
+        <li>管内只有一种气体时会发生什么？</li>
+        <li>在第 3 步中，气体减少了多少毫升？</li>
+        <li>生成了水。水在哪里？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>单独一种气体不会反应，氢气也一样：它缺少燃烧所需的氧气。</p>
+        <p>第 3 步中发生爆鸣。约 8&nbsp;ml 气体只剩下约 2&nbsp;ml，6&nbsp;ml 消失了。</p>
+        <p>新生成的水是液态的，与管内原有的水混在一起。它占据的空间不到原来两种气体的千分之一，所以看不出差别。</p>
+      </details>
+    </section>
+
+    <h3 id="ratio">3 按什么比例？</h3>
+    <p>在实验 2 中，点燃后还剩下气体。有没有一种混合物，点燃后什么都不剩？下一个实验就来寻找它。总体积始终相同，只改变混合比例。</p>
+
+    <section class="experiment" id="experiment-3">
+      <h4>实验 3：五种混合物</h4>
+      <p><strong>准备：</strong>画一张表格，各列为氢气、氧气、总体积和剩余气体。重置。</p>
+      <ol>
+        <li>通入 2&nbsp;ml 氢气，等待并读数。</li>
+        <li>通入氧气，直到管内共有 12&nbsp;ml。等待并读数。</li>
+        <li>点燃并读出剩余气体的体积。然后按“停止”，再按“开始”。</li>
+        <li>用 4、6、8 和 10&nbsp;ml 氢气重复。每次都用氧气补足到 12&nbsp;ml。</li>
+        <li>画出剩余气体随氢气体积变化的图：横轴为氢气，纵轴为剩余气体。</li>
+      </ol>
+      <ol class="questions">
+        <li>哪种混合物剩下的气体最少？</li>
+        <li>两种气体按什么比例反应？</li>
+        <li>曲线是什么形状？为什么？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">氢气</th>
+              <th scope="col">氧气</th>
+              <th scope="col">总体积</th>
+              <th scope="col">剩余</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2&nbsp;ml</td><td>10&nbsp;ml</td><td>12&nbsp;ml</td><td>9&nbsp;ml</td></tr>
+            <tr><td>4&nbsp;ml</td><td>8&nbsp;ml</td><td>12&nbsp;ml</td><td>6&nbsp;ml</td></tr>
+            <tr><td>6&nbsp;ml</td><td>6&nbsp;ml</td><td>12&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>8&nbsp;ml</td><td>4&nbsp;ml</td><td>12&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+            <tr><td>10&nbsp;ml</td><td>2&nbsp;ml</td><td>12&nbsp;ml</td><td>6&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 316" role="img" aria-label="
+            坐标图：横轴为氢气的体积，纵轴为剩余气体的体积，单位均为毫升。曲线从氢气 2 ml 时剩余 9 ml 沿直线下降，到氢气 8 ml 时为零，然后陡然上升，到氢气 10 ml 时为 6 ml。">
+            <path class="grid" d="
+              M 170 262 V 22 M 250 262 V 22 M 330 262 V 22 M 410 262 V 22 M 490 262 V 22
+              M 570 262 V 22 M 90 222 H 570 M 90 182 H 570 M 90 142 H 570 M 90 102 H 570
+              M 90 62 H 570 M 90 22 H 570" />
+            <path class="axis" d="M 90 22 V 262 H 570" />
+            <text x="90" y="282" text-anchor="middle">0</text>
+            <text x="170" y="282" text-anchor="middle">2</text>
+            <text x="250" y="282" text-anchor="middle">4</text>
+            <text x="330" y="282" text-anchor="middle">6</text>
+            <text x="410" y="282" text-anchor="middle">8</text>
+            <text x="490" y="282" text-anchor="middle">10</text>
+            <text x="570" y="282" text-anchor="middle">12</text>
+            <text x="82" y="227" text-anchor="end">2</text>
+            <text x="82" y="187" text-anchor="end">4</text>
+            <text x="82" y="147" text-anchor="end">6</text>
+            <text x="82" y="107" text-anchor="end">8</text>
+            <text x="82" y="67" text-anchor="end">10</text>
+            <text x="82" y="27" text-anchor="end">12</text>
+            <text x="330" y="306" text-anchor="middle">氢气 (ml)</text>
+            <text transform="translate(40 142) rotate(-90)" text-anchor="middle">剩余 (ml)</text>
+            <path class="curve" d="M 170 82 L 250 142 L 330 202 L 410 262 L 490 142" />
+            <circle class="reading" cx="170" cy="82" r="5" />
+            <circle class="reading" cx="250" cy="142" r="5" />
+            <circle class="reading" cx="330" cy="202" r="5" />
+            <circle class="reading" cx="410" cy="262" r="5" />
+            <circle class="reading" cx="490" cy="142" r="5" />
+            <text x="266.0" y="102">剩余氧气</text>
+            <text x="498.0" y="182">剩余</text>
+            <text x="498.0" y="201">氢气</text>
+            <text class="letter" x="400" y="236.0" text-anchor="middle">2 : 1</text>
+          </svg>
+          <figcaption>图 3：五种混合物（各 12 ml）的剩余气体。</figcaption>
+        </figure>
+        <p>用 8&nbsp;ml 氢气和 4&nbsp;ml 氧气时什么都不剩。两种气体按 2&nbsp;:&nbsp;1 的比例反应。</p>
+        <p>曲线像字母 V。最低点左侧氢气太少，剩下氧气；右侧则相反。</p>
+        <p class="key">2 体积氢气与 1 体积氧气反应。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-2">
+      <h4>练习 2：预测剩余气体</h4>
+      <p>点燃后剩下哪种气体？剩下多少？先计算，然后在模拟中测量。</p>
+      <ol class="questions">
+        <li>5&nbsp;ml 氢气和 5&nbsp;ml 氧气</li>
+        <li>9&nbsp;ml 氢气和 3&nbsp;ml 氧气</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>5&nbsp;ml 氢气需要 2.5&nbsp;ml 氧气。剩下 2.5&nbsp;ml 氧气。</li>
+          <li>3&nbsp;ml 氧气需要 6&nbsp;ml 氢气。剩下 3&nbsp;ml 氢气。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="task" id="task-3">
+      <h4>练习 3：比较不同的用量 <span class="level">拓展</span></h4>
+      <p>四个小组使用的气体量各不相同。他们的数值不能画进实验 3 的图中，因为那张图只适用于 12&nbsp;ml。</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">小组</th>
+            <th scope="col">氢气</th>
+            <th scope="col">总体积</th>
+            <th scope="col">剩余</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>3&nbsp;ml</td><td>9&nbsp;ml</td><td>4.5&nbsp;ml</td></tr>
+          <tr><td>2</td><td>5&nbsp;ml</td><td>10&nbsp;ml</td><td>2.5&nbsp;ml</td></tr>
+          <tr><td>3</td><td>6&nbsp;ml</td><td>9&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+          <tr><td>4</td><td>8&nbsp;ml</td><td>10&nbsp;ml</td><td>4&nbsp;ml</td></tr>
+        </tbody>
+      </table>
+      <ol class="questions">
+        <li>为每个小组计算两个比值：氢气除以总体积，剩余气体除以总体积。</li>
+        <li>把两个比值画在坐标图中。得到什么形状？</li>
+        <li>为什么四个小组的数值现在可以放在一起了？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">小组</th>
+              <th scope="col">氢气 : 总体积</th>
+              <th scope="col">剩余 : 总体积</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0.33</td><td>0.50</td></tr>
+            <tr><td>2</td><td>0.50</td><td>0.25</td></tr>
+            <tr><td>3</td><td>0.67</td><td>0.00</td></tr>
+            <tr><td>4</td><td>0.80</td><td>0.40</td></tr>
+          </tbody>
+        </table>
+        <ol class="questions">
+          <li>见表格。</li>
+          <li>又是一条 V 形曲线。最低点在 0.67：混合物的三分之二是氢气，三分之一是氧气。这就是 2&nbsp;:&nbsp;1 的比例。</li>
+          <li>气体用量加倍，剩余气体也加倍。除以总体积后，用量的影响就消失了，只与混合比例有关。</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="rest">4 剩下的是哪种气体？</h3>
+    <p>在练习 2 中，可以计算出剩下的是哪种气体。真是这样吗？氢气和氧气都是无色的。（在模拟中它们显示为白色，以便看见。）在实验室里，可以用检验方法来判断：带火星的木条在氧气中会复燃；氢气与空气混合后燃烧，会发出短促的爆鸣声或尖哨声。在量气管中还有另一种办法。</p>
+
+    <section class="experiment" id="experiment-4">
+      <h4>实验 4：检验剩余气体</h4>
+      <p><strong>准备：</strong>重置。</p>
+      <ol>
+        <li>通入 3&nbsp;ml 氢气和 6&nbsp;ml 氧气，点燃并读出剩余气体的体积。</li>
+        <li>再点燃一次。</li>
+        <li>加入 4&nbsp;ml 氢气，点燃并再次读数。</li>
+      </ol>
+      <ol class="questions">
+        <li>第 1 步之后剩下哪种气体？怎样判断？</li>
+        <li>用计算来核对：第 3 步之后应该剩下多少气体？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>第 1 步之后约有 4.5&nbsp;ml。这些剩余气体单独不会反应，加入新的氢气后又发生爆鸣。所以它是氧气。</p>
+        <p>第 1 步中，3&nbsp;ml 氢气消耗 1.5&nbsp;ml 氧气，剩下 4.5&nbsp;ml。第 3 步中，4&nbsp;ml 氢气又消耗 2&nbsp;ml。剩下 2.5&nbsp;ml 氧气。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-4">
+      <h4>练习 4：空气中有多少氧气？ <span class="level">拓展</span></h4>
+      <p>过去人们用量气管测定空气中含有多少氧气。在量气管中通入 10&nbsp;ml 空气和 6&nbsp;ml 氢气。点燃后还剩 9.7&nbsp;ml 气体。</p>
+      <ol class="questions">
+        <li>有多少气体消失了？</li>
+        <li>其中有多少是氧气？</li>
+        <li>氧气占空气的百分之几？</li>
+        <li>为什么要用比所需更多的氢气？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>16&nbsp;ml − 9.7&nbsp;ml = 6.3&nbsp;ml</li>
+          <li>消失的是 2 份氢气和 1 份氧气，所以其中三分之一是氧气：2.1&nbsp;ml。</li>
+          <li>10&nbsp;ml 中的 2.1&nbsp;ml 就是 21&nbsp;%。</li>
+          <li>只有这样，氧气才会全部消耗掉。</li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>第 3 部分：气态的水</h2>
+
+    <h3 id="steam">5 水蒸气</h3>
+    <p>到目前为止，生成的水都是液态的。作为气体，它需要多少空间？为此，管内温度必须高于 100&nbsp;°C。这时水槽中的水自己也会汽化。所以现在玻璃管立在<strong>汞</strong>中，汞是一种液态金属，到 357&nbsp;°C 才沸腾。</p>
+    <p>汞蒸气有毒：它会损害大脑、肾脏和肺。在模拟中，这个实验没有危险。</p>
+    <p>选择汞之后，玻璃管右侧会出现加热装置。上面的显示框显示管内温度，下面的显示设定温度。双箭头每次改变 10&nbsp;°C，单箭头每次改变 1&nbsp;°C。</p>
+
+    <section class="experiment" id="experiment-5">
+      <h4>实验 5：在高温下点燃</h4>
+      <p><strong>准备：</strong>重置。在控制面板中选择汞。</p>
+      <ol>
+        <li>设定为 150&nbsp;°C，等到管内达到这个温度。</li>
+        <li>通入 6&nbsp;ml 氢气，再通入氧气，直到管内共有 9&nbsp;ml。这里关闭阀门后进来的气体更多：要提前约 2&nbsp;ml 关闭，再少量多次地补足。点燃并读数。</li>
+        <li>设定为 20&nbsp;°C，在冷却过程中观察气体和温度。</li>
+        <li>再次设定为 150&nbsp;°C。</li>
+      </ol>
+      <ol class="questions">
+        <li>生成了多少水蒸气？</li>
+        <li>氢气、氧气和水蒸气的体积比是多少？</li>
+        <li>第 3 步和第 4 步中发生了什么？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>6&nbsp;ml 氢气和 3&nbsp;ml 氧气变成 6&nbsp;ml 水蒸气。比例是 2&nbsp;:&nbsp;1&nbsp;:&nbsp;2。</p>
+        <p>温度降到 100&nbsp;°C 时，水蒸气变成液体，气柱消失。如果剩下一点气体，说明其中一种气体稍多了一些。高于 100&nbsp;°C 时，水再次汽化，到 150&nbsp;°C 时又是 6&nbsp;ml。</p>
+        <p class="key">2 体积氢气和 1 体积氧气生成 2 体积水蒸气。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>练习 5：热与冷</h4>
+      <p>在 150&nbsp;°C 时，管内有 3&nbsp;ml 氢气和 3&nbsp;ml 氧气。</p>
+      <ol class="questions">
+        <li>点燃后管内有哪些气体？总共多少？</li>
+        <li>冷却到 20&nbsp;°C 后还有哪种气体？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>3&nbsp;ml 氢气消耗 1.5&nbsp;ml 氧气，生成 3&nbsp;ml 水蒸气。加上剩余的 1.5&nbsp;ml 氧气，共 4.5&nbsp;ml。</li>
+          <li>只有氧气。但刻度只显示约 1&nbsp;ml。第 5 部分会说明原因。</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="particles">6 从体积到粒子</h3>
+    <p>1811 年，阿莫迪欧·阿伏加德罗提出：在相同温度和相同压强下，相同体积的任何气体含有相同数目的粒子。这就是<strong>阿伏加德罗定律</strong>。由此，实验 5 的体积能告诉我们关于粒子的信息。</p>
+
+    <section class="task" id="task-6">
+      <h4>练习 6：实验 5 说明了粒子的什么特点</h4>
+      <ol class="questions">
+        <li>根据实验 5，2 个氢气粒子和 1 个氧气粒子生成多少个水粒子？</li>
+        <li>假设两种气体都由单个原子组成，而一个水粒子由 2 个氢原子和 1 个氧原子形成。那么 6&nbsp;ml 氢气和 3&nbsp;ml 氧气会生成多少水蒸气？</li>
+        <li>实验 5 的结果并不是这样。那么氧气粒子必须具有什么特点？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>2 个水粒子，因为体积比是 2&nbsp;:&nbsp;1&nbsp;:&nbsp;2。</li>
+          <li>2 个氢气粒子和 1 个氧气粒子只会变成 1 个水粒子。会生成 3&nbsp;ml 水蒸气。</li>
+          <li>测得的是 6&nbsp;ml，是它的两倍。每个水粒子中都有氧，而 1 个氧气粒子就够生成 2 个水粒子。所以它必须能够分开。</li>
+        </ol>
+        <p>氧气粒子由两个原子组成：O₂。氢气也由这样的双原子<strong>分子</strong>组成：H₂。这就是气瓶上小小的 2 的意思。</p>
+        <figure>
+          <svg viewBox="0 0 620 146" role="img" aria-label="
+            大小相同的方框，每个方框中有两个分子。两个氢气方框和一个氧气方框生成两个水蒸气方框。氢分子和氧分子各由两个原子组成，水分子由一个氧原子和两个氢原子组成。">
+            <rect class="box" x="48" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="70" cy="34" r="9" />
+            <text class="atom" x="70" y="38">H</text>
+            <circle class="hydrogen" cx="86" cy="34" r="9" />
+            <text class="atom" x="86" y="38">H</text>
+            <circle class="hydrogen" cx="94" cy="70" r="9" />
+            <text class="atom" x="94" y="74">H</text>
+            <circle class="hydrogen" cx="110" cy="70" r="9" />
+            <text class="atom" x="110" y="74">H</text>
+            <rect class="box" x="136" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="158" cy="34" r="9" />
+            <text class="atom" x="158" y="38">H</text>
+            <circle class="hydrogen" cx="174" cy="34" r="9" />
+            <text class="atom" x="174" y="38">H</text>
+            <circle class="hydrogen" cx="182" cy="70" r="9" />
+            <text class="atom" x="182" y="74">H</text>
+            <circle class="hydrogen" cx="198" cy="70" r="9" />
+            <text class="atom" x="198" y="74">H</text>
+            <text x="134" y="116" text-anchor="middle">2 体积</text>
+            <text x="134" y="135" text-anchor="middle">氢气</text>
+            <text class="sign" x="244" y="61" text-anchor="middle">+</text>
+            <rect class="box" x="268" y="10" width="84" height="84" />
+            <circle class="oxygen" cx="287" cy="34" r="12" />
+            <text class="atom" x="287" y="38">O</text>
+            <circle class="oxygen" cx="309" cy="34" r="12" />
+            <text class="atom" x="309" y="38">O</text>
+            <circle class="oxygen" cx="311" cy="70" r="12" />
+            <text class="atom" x="311" y="74">O</text>
+            <circle class="oxygen" cx="333" cy="70" r="12" />
+            <text class="atom" x="333" y="74">O</text>
+            <text x="310" y="116" text-anchor="middle">1 体积</text>
+            <text x="310" y="135" text-anchor="middle">氧气</text>
+            <text class="sign" x="376" y="61" text-anchor="middle">→</text>
+            <rect class="box" x="400" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="415" cy="42" r="9" />
+            <text class="atom" x="415" y="46">H</text>
+            <circle class="hydrogen" cx="445" cy="42" r="9" />
+            <text class="atom" x="445" y="46">H</text>
+            <circle class="oxygen" cx="430" cy="32" r="12" />
+            <text class="atom" x="430" y="36">O</text>
+            <circle class="hydrogen" cx="439" cy="78" r="9" />
+            <text class="atom" x="439" y="82">H</text>
+            <circle class="hydrogen" cx="469" cy="78" r="9" />
+            <text class="atom" x="469" y="82">H</text>
+            <circle class="oxygen" cx="454" cy="68" r="12" />
+            <text class="atom" x="454" y="72">O</text>
+            <rect class="box" x="488" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="503" cy="42" r="9" />
+            <text class="atom" x="503" y="46">H</text>
+            <circle class="hydrogen" cx="533" cy="42" r="9" />
+            <text class="atom" x="533" y="46">H</text>
+            <circle class="oxygen" cx="518" cy="32" r="12" />
+            <text class="atom" x="518" y="36">O</text>
+            <circle class="hydrogen" cx="527" cy="78" r="9" />
+            <text class="atom" x="527" y="82">H</text>
+            <circle class="hydrogen" cx="557" cy="78" r="9" />
+            <text class="atom" x="557" y="82">H</text>
+            <circle class="oxygen" cx="542" cy="68" r="12" />
+            <text class="atom" x="542" y="72">O</text>
+            <text x="486" y="116" text-anchor="middle">2 体积</text>
+            <text x="486" y="135" text-anchor="middle">水蒸气</text>
+          </svg>
+          <figcaption>图 4：相同的方框代表相同的体积。每个方框中的分子数相同。</figcaption>
+        </figure>
+        <p>2&nbsp;H₂ + O₂ → 2&nbsp;H₂O</p>
+      </details>
+    </section>
+
+
+    <h2>第 4 部分：氢气与氯气</h2>
+
+    <h3 id="hydrogen-chloride">7 氯化氢</h3>
+    <p>氯气是一种黄绿色的有毒气体。氢气与它也会形成爆炸性混合物，反应生成<strong>氯化氢</strong>，它也是一种气体。</p>
+    <p>氯气会腐蚀汞。所以这个实验只能用水来做。</p>
+
+    <section class="experiment" id="experiment-6">
+      <h4>实验 6：氢气与氯气</h4>
+      <p><strong>准备：</strong>重置。在控制面板中选择氯气。</p>
+      <ol>
+        <li>通入 3&nbsp;ml 氯气，再通入氢气，直到管内共有 9&nbsp;ml。点燃并读出剩余气体的体积。按“停止”，再按“开始”。</li>
+        <li>用 6&nbsp;ml 氯气和 3&nbsp;ml 氢气重复。</li>
+        <li>寻找一种点燃后什么都不剩的混合物。</li>
+      </ol>
+      <ol class="questions">
+        <li>第 1 步剩下哪种气体？第 2 步呢？怎样看出来？</li>
+        <li>氢气和氯气按什么比例反应？</li>
+        <li>氯化氢是气体。为什么点燃后它不在管内？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">氢气</th><th scope="col">氯气</th><th scope="col">剩余</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>6&nbsp;ml</td><td>3&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>3&nbsp;ml</td><td>6&nbsp;ml</td><td>3&nbsp;ml</td></tr>
+            <tr><td>4&nbsp;ml</td><td>4&nbsp;ml</td><td>0&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <p>第 1 步剩余的气体是白色的，所以是氢气。第 2 步是黄绿色的，所以是氯气。</p>
+        <p>两次都是 3&nbsp;ml 氢气与 3&nbsp;ml 氯气反应。只有体积相等时才会没有剩余，例如各 4&nbsp;ml：比例是 1&nbsp;:&nbsp;1。</p>
+        <p>氯化氢极易溶于水，其溶液称为盐酸。</p>
+        <p class="key">1 体积氢气与 1 体积氯气反应。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-7">
+      <h4>练习 7：氯化氢的化学式</h4>
+      <ol class="questions">
+        <li>根据阿伏加德罗定律，从实验 6 的比例可以得出关于粒子的什么结论？</li>
+        <li>绿色气瓶上标着 Cl₂。反应的化学方程式和氯化氢的化学式是什么？</li>
+        <li>假设氯化氢仍以气体形式留在管内。那么实验 6 第 1 步之后，管内会有多少气体？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>每个氢气粒子对应一个氯气粒子。</li>
+          <li>H₂ + Cl₂ → 2&nbsp;HCl。化学式是 HCl。</li>
+          <li>9&nbsp;ml，与之前一样多：剩下 3&nbsp;ml 氢气，而 3&nbsp;ml 氢气和 3&nbsp;ml 氯气变成 6&nbsp;ml 氯化氢。</li>
+        </ol>
+        <figure>
+          <svg viewBox="0 0 620 146" role="img" aria-label="
+            大小相同的方框，每个方框中有两个分子。一个氢气方框和一个氯气方框生成两个氯化氢方框。每个氯化氢分子由一个氢原子和一个氯原子组成。">
+            <rect class="box" x="92" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="114" cy="34" r="9" />
+            <text class="atom" x="114" y="38">H</text>
+            <circle class="hydrogen" cx="130" cy="34" r="9" />
+            <text class="atom" x="130" y="38">H</text>
+            <circle class="hydrogen" cx="138" cy="70" r="9" />
+            <text class="atom" x="138" y="74">H</text>
+            <circle class="hydrogen" cx="154" cy="70" r="9" />
+            <text class="atom" x="154" y="74">H</text>
+            <text x="134" y="116" text-anchor="middle">1 体积</text>
+            <text x="134" y="135" text-anchor="middle">氢气</text>
+            <text class="sign" x="200" y="61" text-anchor="middle">+</text>
+            <rect class="box" x="224" y="10" width="84" height="84" />
+            <circle class="chlorine" cx="242" cy="34" r="13" />
+            <text class="atom" x="242" y="38">Cl</text>
+            <circle class="chlorine" cx="266" cy="34" r="13" />
+            <text class="atom" x="266" y="38">Cl</text>
+            <circle class="chlorine" cx="266" cy="70" r="13" />
+            <text class="atom" x="266" y="74">Cl</text>
+            <circle class="chlorine" cx="290" cy="70" r="13" />
+            <text class="atom" x="290" y="74">Cl</text>
+            <text x="266" y="116" text-anchor="middle">1 体积</text>
+            <text x="266" y="135" text-anchor="middle">氯气</text>
+            <text class="sign" x="332" y="61" text-anchor="middle">→</text>
+            <rect class="box" x="356" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="372" cy="34" r="9" />
+            <text class="atom" x="372" y="38">H</text>
+            <circle class="chlorine" cx="392" cy="34" r="13" />
+            <text class="atom" x="392" y="38">Cl</text>
+            <circle class="hydrogen" cx="396" cy="70" r="9" />
+            <text class="atom" x="396" y="74">H</text>
+            <circle class="chlorine" cx="416" cy="70" r="13" />
+            <text class="atom" x="416" y="74">Cl</text>
+            <rect class="box" x="444" y="10" width="84" height="84" />
+            <circle class="hydrogen" cx="460" cy="34" r="9" />
+            <text class="atom" x="460" y="38">H</text>
+            <circle class="chlorine" cx="480" cy="34" r="13" />
+            <text class="atom" x="480" y="38">Cl</text>
+            <circle class="hydrogen" cx="484" cy="70" r="9" />
+            <text class="atom" x="484" y="74">H</text>
+            <circle class="chlorine" cx="504" cy="70" r="13" />
+            <text class="atom" x="504" y="74">Cl</text>
+            <text x="442" y="116" text-anchor="middle">2 体积</text>
+            <text x="442" y="135" text-anchor="middle">氯化氢</text>
+          </svg>
+          <figcaption>图 5：从粒子看氢气与氯气的反应。</figcaption>
+        </figure>
+      </details>
+    </section>
+
+
+    <h2>第 5 部分：气体与温度</h2>
+
+    <h3 id="heating">8 给气体加热</h3>
+    <p>到目前为止，气体都发生了反应。如果只给气体加热，会发生什么？压强保持不变，因为管的下端是开口的。</p>
+
+    <section class="experiment" id="experiment-7">
+      <h4>实验 7：加热气体</h4>
+      <p><strong>准备：</strong>重置。在控制面板中选择汞。</p>
+      <ol>
+        <li>通入 12&nbsp;ml 氢气。</li>
+        <li>设定为 250&nbsp;°C，观察体积怎样变化。</li>
+        <li>设定为 20&nbsp;°C，等待并读数。</li>
+      </ol>
+      <ol class="questions">
+        <li>加热时发生了什么？</li>
+        <li>为什么最后管内的气体比开始时少？</li>
+        <li>下一个实验中怎样避免这种情况？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>气体膨胀，把汞从玻璃管下端压出去，直到充满整根玻璃管。玻璃管能容纳 20&nbsp;ml，但 12&nbsp;ml 气体在 250&nbsp;°C 时需要 21&nbsp;ml 多一点。容纳不下的气体从下端逸出。</p>
+        <p>冷却后就少了这部分气体：只剩约 11&nbsp;ml。所以测量时只能通入少量气体，使它在高温下仍在刻度范围内。刻度到 15&nbsp;ml 为止。</p>
+        <p>这也解释了练习 5：150&nbsp;°C 时的 1.5&nbsp;ml 氧气，在 20&nbsp;°C 时只剩约 1&nbsp;ml。</p>
+      </details>
+    </section>
+
+    <h3 id="absolute-zero">9 绝对零度</h3>
+    <p>气体越冷，所需的空间越小。这会一直持续到什么程度？在模拟中无法测量 20&nbsp;°C 以下的情况，但可以借助坐标图。</p>
+
+    <section class="experiment" id="experiment-8">
+      <h4>实验 8：测定绝对零度</h4>
+      <p><strong>准备：</strong>重置。在控制面板中选择汞。</p>
+      <ol>
+        <li>通入 6&nbsp;ml 氢气，在 20&nbsp;°C 时读出体积。</li>
+        <li>依次设定为 100&nbsp;°C、200&nbsp;°C 和 300&nbsp;°C。每次都等到管内达到这个温度，再读出体积。</li>
+        <li>画出体积随温度变化的图。温度轴必须从 −300&nbsp;°C 到 300&nbsp;°C，体积轴从 0 到 12&nbsp;ml。</li>
+        <li>过这些点画一条线，并向左延长，直到体积为零。</li>
+      </ol>
+      <ol class="questions">
+        <li>这条线是什么形状？这说明体积与温度有什么关系？</li>
+        <li>在什么温度下体积为零？</li>
+        <li>这个温度意味着什么？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">温度</th><th scope="col">体积</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>20&nbsp;°C</td><td>6.0&nbsp;ml</td></tr>
+            <tr><td>100&nbsp;°C</td><td>7.6&nbsp;ml</td></tr>
+            <tr><td>200&nbsp;°C</td><td>9.7&nbsp;ml</td></tr>
+            <tr><td>300&nbsp;°C</td><td>11.7&nbsp;ml</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 316" role="img" aria-label="
+            坐标图：横轴为温度，从零下 300 到 300 摄氏度，纵轴为体积，单位为毫升。四个测量点在一条直线上。向左延长后，直线在约零下 273 摄氏度处体积为零。">
+            <path class="grid" d="
+              M 146 262 V 34 M 232 262 V 34 M 318 262 V 34 M 404 262 V 34 M 490 262 V 34
+              M 576 262 V 34 M 60 224 H 576 M 60 186 H 576 M 60 148 H 576 M 60 110 H 576
+              M 60 72 H 576 M 60 34 H 576" />
+            <path class="axis" d="M 60 34 V 262 H 576" />
+            <text x="60" y="282" text-anchor="middle">−300</text>
+            <text x="146" y="282" text-anchor="middle">−200</text>
+            <text x="232" y="282" text-anchor="middle">−100</text>
+            <text x="318" y="282" text-anchor="middle">0</text>
+            <text x="404" y="282" text-anchor="middle">100</text>
+            <text x="490" y="282" text-anchor="middle">200</text>
+            <text x="576" y="282" text-anchor="middle">300</text>
+            <text x="52" y="229" text-anchor="end">2</text>
+            <text x="52" y="191" text-anchor="end">4</text>
+            <text x="52" y="153" text-anchor="end">6</text>
+            <text x="52" y="115" text-anchor="end">8</text>
+            <text x="52" y="77" text-anchor="end">10</text>
+            <text x="52" y="39" text-anchor="end">12</text>
+            <text x="318" y="306" text-anchor="middle">温度 (°C)</text>
+            <text transform="translate(20 148) rotate(-90)" text-anchor="middle">体积 (ml)</text>
+            <path class="curve extended" d="M 335.2 148 L 83.2 262" />
+            <path class="curve" d="M 335.2 148 L 576 39.1" />
+            <circle class="reading" cx="335.2" cy="148" r="5" />
+            <circle class="reading" cx="404" cy="117.6" r="5" />
+            <circle class="reading" cx="490" cy="77.7" r="5" />
+            <circle class="reading" cx="576" cy="39.7" r="5" />
+            <circle class="reading" cx="83.2" cy="262" r="5" />
+            <text class="letter" x="150.3" y="253">约 −273 °C 时体积为零</text>
+          </svg>
+          <figcaption>图 6：6 ml 氢气在四个温度下的体积。虚线：直线的延长部分。</figcaption>
+        </figure>
+        <p>这些点在一条直线上：温度每升高一度，体积增加的量都相同。延长后，直线在约 −273&nbsp;°C 处到达零。</p>
+        <p>只要读数误差有 0.1&nbsp;ml，这个点就会移动 5 到 15&nbsp;°C。在 −290&nbsp;°C 到 −255&nbsp;°C 之间的结果都算不错。</p>
+        <p>体积不可能小于零，所以也不存在更低的温度。1700 年前后，纪尧姆·阿蒙顿在测量空气的压强时就有过类似的想法。今天人们已经准确知道<strong>绝对零度</strong>：−273.15&nbsp;°C。现在不再用体积来解释它，而是用能量来解释。</p>
+        <p>真实的气体永远不会达到零体积。在那之前它就变成液体了，氢气在约 −253&nbsp;°C 时液化。</p>
+        <p class="key">压强不变时，气体的体积随温度均匀减小。延长的直线在绝对零度处到达零。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-8">
+      <h4>练习 8：用开尔文计算 <span class="level">拓展</span></h4>
+      <p>开尔文温标从绝对零度开始，那里是 0 开尔文（K）。1&nbsp;K 的间隔与 1&nbsp;°C 的间隔一样大。</p>
+      <ol class="questions">
+        <li>怎样把 °C 换算成开尔文？请使用实验 8 的结果。</li>
+        <li>20&nbsp;°C 和 100&nbsp;°C 各是多少开尔文？</li>
+        <li>以开尔文表示的温度加倍时，体积会怎样？可以参考实验 8 的那条线。</li>
+        <li>5&nbsp;ml 气体从 20&nbsp;°C 开始加热。在多少 °C 时变成 10&nbsp;ml？在模拟中核对。</li>
+        <li>20&nbsp;°C 时的 6&nbsp;ml 气体，在 −100&nbsp;°C 时体积是多少？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>以 K 为单位的温度 = 以 °C 为单位的温度 + 273</li>
+          <li>293&nbsp;K 和 373&nbsp;K</li>
+          <li>体积也加倍。用开尔文表示时，直线从零开始；只要压强不变，体积与温度就按相同的比例增大。</li>
+          <li>体积加倍，温度加倍：2 × 293&nbsp;K = 586&nbsp;K。即 313&nbsp;°C。</li>
+          <li>−100&nbsp;°C 是 173&nbsp;K。6&nbsp;ml × 173&nbsp;/&nbsp;293 ≈ 3.5&nbsp;ml</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">10 模型的局限</h3>
+    <p>模拟总会省略一些东西。</p>
+
+    <section class="task" id="task-9">
+      <h4>练习 9：模型与现实</h4>
+      <ol class="questions">
+        <li>真实的实验会有哪些不同？举三个例子。</li>
+        <li>实验 8 能证明绝对零度存在吗？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>例如：氯气也会部分溶于水。水面上方的气体中总含有一些水蒸气。热的汞会部分蒸发。并非每种混合物都能点燃。使用爆鸣气、氯气和热的汞会很危险。所有简化之处都列在<a href="../about/zh.html">背景知识</a>页面上。</li>
+          <li>不能。模拟按照一条规则计算，而这条规则中已经包含了绝对零度。实验只是展示怎样找到它。对真实气体的测量支持它的存在，但在那里也只是把直线延长而已。</li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>来源</h2>
+    <p>测量值来自模拟。</p>
+    <ul>
+      <li>OpenStax：Chemistry 2e（英文）。<a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">9.2</a> 体积与温度、阿伏加德罗定律，<a href="https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions">9.3</a> 反应中的体积比、气体中的水蒸气</li>
+      <li>R. Williams (2016)：1811: Amadeo Avogadro Enumerated the Molecular World. APS News（英文）。<a href="https://aps.org/publications/apsnews/201602/physicshistory.cfm">aps.org</a> 阿伏加德罗与分子</li>
+      <li>维基百科（英文）：<a href="https://en.wikipedia.org/wiki/Eudiometer">Eudiometer</a>、<a href="https://en.wikipedia.org/wiki/Gay-Lussac%27s_law">Gay-Lussac’s law</a>（包括生成水时的体积）、<a href="https://en.wikipedia.org/wiki/Oxyhydrogen">Oxyhydrogen</a>、<a href="https://en.wikipedia.org/wiki/Glowing_splint_test">Glowing splint test</a>、<a href="https://en.wikipedia.org/wiki/Atmosphere_of_Earth">Atmosphere of Earth</a>、<a href="https://en.wikipedia.org/wiki/Hydrogen">Hydrogen</a>、<a href="https://en.wikipedia.org/wiki/Hydrogen_chloride">Hydrogen chloride</a>、<a href="https://en.wikipedia.org/wiki/Chlorine">Chlorine</a>、<a href="https://en.wikipedia.org/wiki/Mercury_(element)">Mercury</a>、<a href="https://en.wikipedia.org/wiki/Mercury(II)_chloride">Mercury(II) chloride</a>、<a href="https://en.wikipedia.org/wiki/Absolute_zero">Absolute zero</a>（包括阿蒙顿）</li>
+      <li>维基百科（德文）：<a href="https://de.wikipedia.org/wiki/Eudiometer">Eudiometer</a>、<a href="https://de.wikipedia.org/wiki/Chlorknallgas">Chlorknallgas</a>（氢气与氯气的混合物）、<a href="https://de.wikipedia.org/wiki/Chlor">Chlor</a>（包括在水中的溶解度）、<a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">Absoluter Nullpunkt</a>（绝对零度）</li>
+    </ul>
+
+    <footer>
+      &copy; 2020–2026 A. Untergasser
+      &middot; <a href="../index.html">模拟</a>
+      &middot; <a href="../about/zh.html">背景知识</a>
+      &middot; <a href="../legal/impressum.html">法律信息</a>
+      &middot; <a href="../legal/privacy.html">隐私政策</a>
+    </footer>
+
+  </main>
+</body>
+</html>

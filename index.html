@@ -1,56 +1,73 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Eudiometer</title>
-    <meta name="description" content="Eudiometer.">
-    <meta charset="utf-8">
-    <style>
-      .content {
-          text-align: center;
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eudiometer</title>
+  <meta name="description" content="Interactive eudiometer: in which ratio do gases react?">
+  <link rel="stylesheet" href="base.css">
+</head>
+
+<body class="simulation">
+
+  <header>
+    <h1 id="page_title">Eudiometer</h1>
+    <p class="author">A. Untergasser</p>
+  </header>
+
+  <!-- The whole simulation including its script lives in eudiometer.svg -->
+  <main>
+    <object id="svgFrame" data="eudiometer.svg" type="image/svg+xml">
+      Your browser cannot display the SVG file.
+    </object>
+  </main>
+
+  <footer>
+    &copy; 2020–2026 A. Untergasser
+    &middot; <a id="link_background" href="about/en.html">Background</a>
+    &middot; <a id="link_tutorial" href="tutorial/en.html" target="_blank">Tutorial</a>
+    &middot; <a id="link_legal_notice" href="legal/impressum.html">Legal notice</a>
+    &middot; <a id="link_privacy" href="legal/privacy.html">Privacy</a>
+  </footer>
+
+  <!-- Messages from the drawing: the language with title and link texts, and the color of
+       the page, which turns yellow for a moment when the gases explode.
+       The legal notice and privacy pages themselves stay German. -->
+  <script>
+    /** Shows title and footer in the language that the drawing reports. */
+    function showTexts(texts) {
+      document.documentElement.lang = texts.lang;
+      document.title = texts.title;
+      document.getElementById('page_title').textContent = texts.title;
+      document.getElementById('link_legal_notice').textContent = texts.legalNotice;
+      document.getElementById('link_privacy').textContent = texts.privacy;
+
+      // One background page and one tutorial per language: about/de.html, tutorial/de.html, ...
+      // The tutorial opens in a new tab, because it is used together with the simulation.
+      const file = texts.lang.split('-')[0] + '.html';
+      const background = document.getElementById('link_background');
+      background.textContent = texts.background;
+      background.href = 'about/' + file;
+      const tutorial = document.getElementById('link_tutorial');
+      tutorial.textContent = texts.tutorial;
+      tutorial.href = 'tutorial/' + file;
+    }
+
+    window.addEventListener('message', (event) => {
+      // Only from the embedded drawing. Under file:// Firefox gives no
+      // contentWindow for <object>; window.frames[0] works everywhere.
+      if (event.source !== window.frames[0]) {
+        return;
       }
-      body {
-          background-color: #d9d9d9;
+      const message = event.data;
+      if (message.pageColor) {
+        document.body.style.backgroundColor = message.pageColor;
+      } else {
+        showTexts(message);
       }
-    </style>
-  </head>
-  <body>
-  <audio id="boomSound" preload="auto">
-  <source src="boom.mp3" type="audio/mpeg">
-  Your browser does not support the audio element.
-  </audio> 
-  
-  <div class="content">
-    <h1>Eudiometer</h1>
-    <i>L. Weyrauch und A. Untergasser</i><br />
-    <br />
-    <br />
-    <h2>Bitte w&auml;hlen:</h2>
-    <h3>Wasserstoff und Sauerstoff:</h3>
-    <a href="water_eudiometer.html">Wasser-Eudiometer</a><br />
-    <br />
-    <a href="mercury_eudiometer.html">Beheizbares Quecksilber-Eudiometer</a><br />
-    <br />
-    <h3>Wasserstoff und Chlor:</h3>
-    <a href="water_eudiometer_cl.html">Wasser-Eudiometer</a><br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    
-  </div>
-  <div id="footer" style="clear: both;font-size: 0.9em;margin-left: 5;margin-right: 5;margin-top: 5;margin-bottom: 5;min-width: 16em;padding: 0.5em;text-align: center;background-color: #ffffff;border: 1px solid black;">
-    &copy; 2020 by A. Untergasser
-    -
-    <a href="legal/impressum.html">Impressum</a>
-    -
-    <a href="legal/privacy.html">Privacy Policy</a>
-  </div>
-  </body>
+    });
+  </script>
+
+</body>
 </html>

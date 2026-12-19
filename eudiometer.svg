@@ -1,0 +1,1561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Eudiometer: in which ratio do gases react?
+  ==========================================
+  Copyright 2018-2026 A. Untergasser
+  License: GNU General Public License, version 3 (see the file LICENSE)
+
+  Opened in a browser, the apparatus works; in drawing programs the file is an
+  ordinary picture.
+
+  GROUPS (id)                          from back to front
+    background                   very light grey, flashes yellow when the gases explode
+    apparatus
+      water_basin, mercury_vessel  the liquid around the tube
+      tube_liquid                  the liquid in the tube
+      bubbles                      drawn by the script
+      gas_column                   the gas at the top of the tube, its height is the volume
+      scale                        marks every 0.25 ml, numbers every 1 ml
+      tap_top                      lets the gas out
+      ignition                     box with the button "ignite", cables and spark
+      bottle_left                  hydrogen (H2), with tap_left
+      bottle_right                 oxygen (blue, O2) or chlorine (green, Cl2), with
+                                   tap_right
+      hoses_water, hoses_mercury   from the bottles into the tube
+      heating                      only with mercury: coil, temperatures, four buttons
+    control_box                  at the top left: language, gas, liquid, start, pause,
+                                 stop, reset
+    confirm                      question before resetting, hidden at first
+
+  WATER OR MERCURY
+    Parts with the class "water-only" belong to the eudiometer with water, parts with
+    "mercury-only" to the one with mercury. The script shows one of the two sets.
+
+  COORDINATES
+    x from -192.5 (left) to 207.5, y from -50 (top) to 250; so the tube is exactly in the
+    middle. It begins at 0 0 and is 15 wide and 200 high; 10 units are 1 ml. The right
+    bottle is drawn mirrored: its group has scale(-1 1), so its x values are negative.
+
+  SCRIPT
+    The program at the end of this file makes the apparatus work. The file
+    code_introduction.md explains how it does this.
+
+  LANGUAGES
+    All texts in this file are English. In the browser the script replaces them with
+    German, Spanish, French or Chinese (TRANSLATIONS). Texts with data-max-width are
+    set smaller when a translation is too long.
+
+  EMBEDDING
+    index.html loads this file with <object>. So there is only this one version of the
+    drawing, and the script is already included.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="800" height="600" viewBox="-192.5 -50 400 300"
+     role="group" aria-label="Eudiometer" aria-describedby="description">
+
+  <desc id="description">
+    A glass tube with a scale stands upside down in a basin with liquid and is filled
+    with it. On the left stands a bottle with hydrogen, on the right one with oxygen or
+    chlorine. Hoses lead from the bottles into the tube. When a tap is opened, gas
+    bubbles rise in the tube and push the liquid down. A spark at the top of the tube
+    ignites the gases. A tap at the top lets the gas out. With mercury as the liquid,
+    the tube can be heated. The control box is at the top left.
+  </desc>
+
+
+  <style>
+
+    /* Only the parts that can be operated react to the mouse */
+    #apparatus {
+      pointer-events: none;
+    }
+    .hit-area {                       /* invisible, makes small parts easier to hit */
+      fill: none;
+      pointer-events: all;
+    }
+    .tap,
+    .heat-step,
+    #ignite,
+    .option,
+    .dropdown,
+    .language,
+    .symbol,
+    .answer {
+      cursor: pointer;
+      outline: none;                  /* for keyboard use see below */
+      pointer-events: auto;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Control box: only a thin frame, as in the simulation of the neuron */
+    .frame {
+      fill: none;
+      stroke: #8d9aa3;
+      stroke-width: 0.5;
+    }
+    .option rect,
+    .dropdown rect,
+    .language rect,
+    .symbol rect {
+      fill: #ffffff;
+      stroke: #7d97a6;
+      stroke-width: 0.5;
+    }
+    .option text {
+      font-size: 6px;
+      text-anchor: middle;
+    }
+    .dropdown text,
+    .language text {
+      font-size: 6px;
+    }
+    .dropdown path {                  /* arrow: the list opens below */
+      fill: none;
+      stroke: #2f6690;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .symbol path {
+      fill: #2f6690;
+    }
+    .symbol .arrow {                  /* circular arrow for resetting */
+      fill: none;
+      stroke: #2f6690;
+      stroke-width: 0.9;
+      stroke-linecap: round;
+    }
+    .option[aria-checked="true"] rect,
+    .language[aria-selected="true"] rect,
+    .symbol[aria-pressed="true"] rect {
+      fill: #2f6690;
+    }
+    .option[aria-checked="true"] text,
+    .language[aria-selected="true"] text,
+    .symbol[aria-pressed="true"] path {
+      fill: #ffffff;
+    }
+    .option[aria-disabled="true"] {   /* mercury while chlorine is chosen */
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+    .option[aria-checked="false"]:not([aria-disabled="true"]):hover rect,
+    .dropdown:hover rect,
+    .language[aria-selected="false"]:hover rect,
+    .symbol[aria-pressed="false"]:hover rect,
+    #reset:hover rect,
+    .answer:hover rect {
+      fill: #dcebf5;
+    }
+    .language:focus rect {            /* the entry that Enter would choose */
+      stroke: #2f6690;
+      stroke-width: 1.2;
+    }
+    .tap:focus-visible,
+    .heat-step:focus-visible,
+    #ignite:focus-visible,
+    .option:focus-visible,
+    .dropdown:focus-visible,
+    .symbol:focus-visible,
+    .answer:focus-visible {
+      outline: 1.2px solid #2f6690;
+      outline-offset: 0.8px;
+    }
+
+    /* Confirmation before resetting */
+    .backdrop {                       /* darkens everything and catches the clicks */
+      fill: #3a4750;
+      fill-opacity: 0.35;
+    }
+    .dialog-box {
+      fill: #ffffff;
+      stroke: #7d97a6;
+      stroke-width: 0.8;
+    }
+    .answer rect {
+      fill: #ffffff;
+      stroke: #2f6690;
+      stroke-width: 0.7;
+    }
+    .answer text {
+      fill: #2f6690;
+      font-size: 7.5px;
+      font-weight: bold;
+    }
+    .answer.primary rect {
+      fill: #2f6690;
+    }
+    .answer.primary:hover rect {
+      fill: #24506f;
+    }
+    .answer.primary text {
+      fill: #ffffff;
+    }
+
+  </style>
+
+
+  <!-- ===== Background: as large as the picture in both layouts ===== -->
+  <rect id="background" x="-200" y="-130" width="420" height="390" fill="#f2f2f2" />
+
+
+  <!-- ===== Apparatus ===== -->
+  <g id="apparatus" inkscape:groupmode="layer" inkscape:label="Apparatus"
+     stroke-linecap="butt">
+
+    <!-- Basin with water, or the lower part of the vessel with mercury -->
+    <g id="water_basin" class="water-only">
+      <rect x="-55" y="175" width="125" height="55" fill="#80bfff" />
+      <path d="M -55 160 V 230 M -55 230 H 70 M 70 160 V 230"
+            fill="none" stroke="#000000" stroke-width="1.4" />
+      <rect id="tube_water" x="0" y="0" width="15" height="200" fill="#80bfff" />
+    </g>
+    <g id="mercury_vessel" class="mercury-only" display="none">
+      <rect x="-12" y="175" width="62" height="55" fill="#989898" />
+      <rect id="tube_mercury" x="0" y="0" width="15" height="200" fill="#989898" />
+      <rect x="-12" y="-11" width="62" height="241"
+            fill="none" stroke="#000000" stroke-width="1.4" />
+    </g>
+
+    <!-- Tube: the script draws the bubbles and sets the height of the gas column -->
+    <g id="bubbles" />
+    <rect id="gas_column" x="0" y="0" width="15" height="0" fill="#ffffff" />
+    <path id="tube" d="M 0 0 V 200 M 15 0 V 200"
+          fill="none" stroke="#000000" stroke-width="1" />
+
+    <!-- Scale: a mark every 0.25 ml, a long one and a number every 1 ml; made with
+         tools/scale_creator.html -->
+    <g id="scale" stroke="#000000" stroke-width="0.15" fill="#000000"
+       font-family="sans-serif" font-size="5.5" text-anchor="end">
+      <line x1="7" y1="2.5" x2="10" y2="2.5" />
+      <line x1="7" y1="5" x2="10" y2="5" />
+      <line x1="7" y1="7.5" x2="10" y2="7.5" />
+      <line x1="7" y1="10" x2="12" y2="10" stroke-width="0.4" />
+      <text x="6.5" y="11.5" stroke="none">1</text>
+      <line x1="7" y1="12.5" x2="10" y2="12.5" />
+      <line x1="7" y1="15" x2="10" y2="15" />
+      <line x1="7" y1="17.5" x2="10" y2="17.5" />
+      <line x1="7" y1="20" x2="12" y2="20" stroke-width="0.4" />
+      <text x="6.5" y="21.5" stroke="none">2</text>
+      <line x1="7" y1="22.5" x2="10" y2="22.5" />
+      <line x1="7" y1="25" x2="10" y2="25" />
+      <line x1="7" y1="27.5" x2="10" y2="27.5" />
+      <line x1="7" y1="30" x2="12" y2="30" stroke-width="0.4" />
+      <text x="6.5" y="31.5" stroke="none">3</text>
+      <line x1="7" y1="32.5" x2="10" y2="32.5" />
+      <line x1="7" y1="35" x2="10" y2="35" />
+      <line x1="7" y1="37.5" x2="10" y2="37.5" />
+      <line x1="7" y1="40" x2="12" y2="40" stroke-width="0.4" />
+      <text x="6.5" y="41.5" stroke="none">4</text>
+      <line x1="7" y1="42.5" x2="10" y2="42.5" />
+      <line x1="7" y1="45" x2="10" y2="45" />
+      <line x1="7" y1="47.5" x2="10" y2="47.5" />
+      <line x1="7" y1="50" x2="12" y2="50" stroke-width="0.4" />
+      <text x="6.5" y="51.5" stroke="none">5</text>
+      <line x1="7" y1="52.5" x2="10" y2="52.5" />
+      <line x1="7" y1="55" x2="10" y2="55" />
+      <line x1="7" y1="57.5" x2="10" y2="57.5" />
+      <line x1="7" y1="60" x2="12" y2="60" stroke-width="0.4" />
+      <text x="6.5" y="61.5" stroke="none">6</text>
+      <line x1="7" y1="62.5" x2="10" y2="62.5" />
+      <line x1="7" y1="65" x2="10" y2="65" />
+      <line x1="7" y1="67.5" x2="10" y2="67.5" />
+      <line x1="7" y1="70" x2="12" y2="70" stroke-width="0.4" />
+      <text x="6.5" y="71.5" stroke="none">7</text>
+      <line x1="7" y1="72.5" x2="10" y2="72.5" />
+      <line x1="7" y1="75" x2="10" y2="75" />
+      <line x1="7" y1="77.5" x2="10" y2="77.5" />
+      <line x1="7" y1="80" x2="12" y2="80" stroke-width="0.4" />
+      <text x="6.5" y="81.5" stroke="none">8</text>
+      <line x1="7" y1="82.5" x2="10" y2="82.5" />
+      <line x1="7" y1="85" x2="10" y2="85" />
+      <line x1="7" y1="87.5" x2="10" y2="87.5" />
+      <line x1="7" y1="90" x2="12" y2="90" stroke-width="0.4" />
+      <text x="6.5" y="91.5" stroke="none">9</text>
+      <line x1="7" y1="92.5" x2="10" y2="92.5" />
+      <line x1="7" y1="95" x2="10" y2="95" />
+      <line x1="7" y1="97.5" x2="10" y2="97.5" />
+      <line x1="7" y1="100" x2="12" y2="100" stroke-width="0.4" />
+      <text x="6.5" y="101.5" stroke="none">10</text>
+      <line x1="7" y1="102.5" x2="10" y2="102.5" />
+      <line x1="7" y1="105" x2="10" y2="105" />
+      <line x1="7" y1="107.5" x2="10" y2="107.5" />
+      <line x1="7" y1="110" x2="12" y2="110" stroke-width="0.4" />
+      <text x="6.5" y="111.5" stroke="none">11</text>
+      <line x1="7" y1="112.5" x2="10" y2="112.5" />
+      <line x1="7" y1="115" x2="10" y2="115" />
+      <line x1="7" y1="117.5" x2="10" y2="117.5" />
+      <line x1="7" y1="120" x2="12" y2="120" stroke-width="0.4" />
+      <text x="6.5" y="121.5" stroke="none">12</text>
+      <line x1="7" y1="122.5" x2="10" y2="122.5" />
+      <line x1="7" y1="125" x2="10" y2="125" />
+      <line x1="7" y1="127.5" x2="10" y2="127.5" />
+      <line x1="7" y1="130" x2="12" y2="130" stroke-width="0.4" />
+      <text x="6.5" y="131.5" stroke="none">13</text>
+      <line x1="7" y1="132.5" x2="10" y2="132.5" />
+      <line x1="7" y1="135" x2="10" y2="135" />
+      <line x1="7" y1="137.5" x2="10" y2="137.5" />
+      <line x1="7" y1="140" x2="12" y2="140" stroke-width="0.4" />
+      <text x="6.5" y="141.5" stroke="none">14</text>
+      <line x1="7" y1="142.5" x2="10" y2="142.5" />
+      <line x1="7" y1="145" x2="10" y2="145" />
+      <line x1="7" y1="147.5" x2="10" y2="147.5" />
+      <line x1="7" y1="150" x2="12" y2="150" stroke-width="0.4" />
+      <text x="6.5" y="151.5" stroke="none">15</text>
+    </g>
+
+    <!-- Stopper and the tap at the top -->
+    <rect id="stopper" x="-7.5" y="-8.5" width="30" height="8.5"
+          fill="#996633" stroke="#000000" stroke-width="1" />
+    <g id="tap_top" class="tap" role="button" tabindex="0" aria-pressed="false"
+       aria-label="Tap at the top: lets the gas out"
+       fill="#ffffff" stroke="#000000" stroke-width="0.5">
+      <rect x="6.7" y="-25" width="1.6" height="25" />
+      <circle cx="7.5" cy="-16" r="3" />
+      <rect class="handle" x="0.5" y="-17.3" width="14" height="2.6" />
+      <rect class="hit-area" x="-7.5" y="-31" width="30" height="30" stroke="none" />
+    </g>
+
+    <!-- Ignition: the button makes a spark at the top of the tube -->
+    <g id="ignition">
+      <rect x="-85" y="16" width="55" height="30"
+            fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+      <g id="ignite" role="button" tabindex="0" aria-label="Ignite the gases">
+        <rect x="-75" y="24" width="25" height="12.5"
+              fill="#ff0000" stroke="#000000" stroke-width="0.8" />
+        <path d="m -63.5,26 -1.4,5.1 2.7,-0.7 -1,5.2 3.4,-7.4 -2.5,0.5 1,-2.8 z"
+              fill="#000000" />
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="1.2">
+        <circle cx="-37" cy="25" r="1.2" />
+        <circle cx="-37" cy="35" r="1.2" />
+      </g>
+      <path id="spark" display="none" d="m 6,4 c 1.5,0.6 1.5,0.6 3,0"
+            fill="none" stroke="#ffcc00" stroke-width="1.8" stroke-linecap="round" />
+      <g fill="none" stroke="#000000" stroke-width="0.8">
+        <path d="m -37,25 h 14.5 V -5.8 H 13.1 V 2.1 L 9,4" />
+        <path d="m -37,35 h 20 V -2.6 H 1.9 V 2.1 L 6,4" />
+      </g>
+    </g>
+
+    <!-- Bottle on the left: hydrogen -->
+    <g id="bottle_left" fill="#808080" stroke="#000000" stroke-width="0.5">
+      <rect x="-97.386887" y="97.752319" width="1.7013965" height="12.875885"
+            stroke-width="0.37002522" />
+      <g id="bottle_left_color" fill="#ff0000">
+        <path transform="scale(0.26458333)" stroke-width="2"
+              d="m -462.6,404.8 c -55.4,0 -100,44.6 -100,100 v 369.2 h 200
+                 V 504.8 c 0,-55.4 -44.6,-100 -100,-100 z" />
+        <rect x="-135.6" y="101.8" width="26.5" height="8.9" />
+      </g>
+      <text id="bottle_left_label" x="-122.4" y="184" fill="#ffffff" stroke="none"
+            font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="24"
+            font-weight="bold" text-anchor="middle"><tspan
+            id="bottle_left_element">H</tspan><tspan dy="5" font-size="15">2</tspan></text>
+      <rect x="-125.9" y="83.3" width="6.9" height="18.5" fill="#666666" />
+      <rect x="-118.9" y="88.6" width="3.9" height="7.1" />
+      <rect x="-131.7" y="79.3" width="18.5" height="4" ry="2" />
+      <rect x="-114.9" y="90.4" width="19.6" height="2.8" />
+      <rect x="-99.8" y="86.5" width="6.5" height="11.4" />
+      <circle cx="-96.4" cy="79.9" r="8.8" />
+      <circle cx="-96.4" cy="79.9" r="7.4" fill="#ffffff" stroke="none" />
+      <g id="tap_left" class="tap" role="button" tabindex="0" aria-pressed="false"
+         aria-label="Tap of the gas bottle on the left" fill="#ffffff">
+        <circle cx="-96.5" cy="104" r="3" />
+        <rect class="handle" x="-103.5" y="102.7" width="14" height="2.6" />
+        <rect class="hit-area" x="-111.5" y="89" width="30" height="30" stroke="none" />
+      </g>
+      <path d="m -102.3,75.9 6.2,4" fill="none" stroke-width="0.6" />
+    </g>
+
+    <!-- Bottle on the right, mirrored: the script sets color and label to those of the gas -->
+    <g id="bottle_right" fill="#808080" stroke="#000000" stroke-width="0.5">
+      <g transform="scale(-1 1)">
+        <rect x="-112.6" y="97.7" width="1.7" height="12.9" stroke-width="0.4" />
+      </g>
+      <g id="bottle_right_color" fill="#0000ff">
+        <path d="m 137.6,107 c -14.7,0 -26.5,11.8 -26.5,26.5 v 98.1 H 164 v -98.1
+                 c 0,-14.7 -11.8,-26.5 -26.5,-26.5 z" />
+        <rect transform="scale(-1 1)" x="-150.9" y="101.7" width="26.5" height="8.9" />
+      </g>
+      <text id="bottle_right_label" x="137.5" y="184" fill="#ffffff" stroke="none"
+            font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="24"
+            font-weight="bold" text-anchor="middle"><tspan
+            id="bottle_right_element">O</tspan><tspan dy="5" font-size="15">2</tspan></text>
+      <g transform="scale(-1 1)">
+        <rect x="-141.1" y="83.2" width="6.9" height="18.5" fill="#666666" />
+        <rect x="-134.1" y="88.5" width="3.9" height="7.1" />
+        <rect x="-146.9" y="79.3" width="18.5" height="4" ry="2" />
+        <rect x="-130.2" y="90.4" width="19.6" height="2.8" />
+        <rect x="-115" y="86.5" width="6.5" height="11.4" />
+        <circle cx="-111.7" cy="79.8" r="8.8" />
+        <circle cx="-111.7" cy="79.8" r="7.4" fill="#ffffff" stroke="none" />
+        <g id="tap_right" class="tap" role="button" tabindex="0" aria-pressed="false"
+           aria-label="Tap of the gas bottle on the right" fill="#ffffff">
+          <circle cx="-111.7" cy="104" r="3" />
+          <rect class="handle" x="-118.8" y="102.7" width="14" height="2.6" />
+          <rect class="hit-area" x="-126.7" y="89" width="30" height="30" stroke="none" />
+        </g>
+      </g>
+      <path d="m 105.8,75.8 5.5,4" fill="none" stroke-width="0.50010318" />
+    </g>
+
+    <rect id="table" x="-182" y="230" width="373" height="9" fill="#604020"
+          stroke="#000000" stroke-width="0.35326406" />
+
+    <!-- Hoses (orange) and the pipes at their ends (grey) -->
+    <g id="hoses_water" class="water-only" fill="none">
+      <path stroke="#cc5400" stroke-width="3" d="
+        m -96.5,110.4 c -0.4,27 17.64,26.55 28.86,30.51 11.22,3.96 22.44,14.19 25.74,23.10
+        3.30,8.91 6.93,29.7 7.92,35.97 0.99,6.27 7.92,15.51 14.19,17.16
+        6.27,1.65 14.19,-0.66 19.47,-5.28" />
+      <path stroke="#cc5400" stroke-width="3" d="
+        m 111.74,110.32 c 0.36,26.95 -18.47,26.78 -29.69,30.74 -11.22,3.96 -18.88,16.54
+        -23.08,25.06 -4.28,8.68 -8.82,17.66 -11.79,25.75 -3.26,8.89 -2.24,22.16 -11.99,27.48
+        -7.03,3.83 -15.98,-1.79 -21.26,-6.41" />
+      <path stroke="#b3b3b3" stroke-width="2" d="M -0.33,211.84 3.5,208.65" />
+      <path stroke="#b3b3b3" stroke-width="2" d="M 13.91,212.96 10,209.8" />
+    </g>
+    <g id="hoses_mercury" class="mercury-only" fill="none" display="none">
+      <path stroke="#cc5400" stroke-width="3" d="
+        m -96.5,110.4 c -0.4,27 13.7,36.7 20.5,46.5 6.3,9.1 4.5,18.1 7.8,27
+        3.3,8.9 8.8,12.2 17.7,9.7 6.1,-1.7 14.4,-12.4 15.8,-20 1,-5.3 6,-6.9 13.2,-6.9" />
+      <path stroke="#cc5400" stroke-width="3" d="
+        m 111.74,110.32 c 0.36,26.95 -23.2,17.2 -26.7,28.5 -3.6,21.4 11,37.2 -5.9,39.2
+        C 70,178.7 74,167.6 58.9,167.9" />
+      <path stroke="#b3b3b3" stroke-width="2"
+            d="M 3.5,208.65 -0.33,211.84 h -6 v -45 h -15" />
+      <path stroke="#b3b3b3" stroke-width="2" d="m 10,209.8 3.9,3.1 h 20 v -45 h 25" />
+    </g>
+
+    <!-- Heating: above the present temperature, below the one that is set -->
+    <g id="heating" class="mercury-only" display="none">
+      <rect x="85" y="-14" width="80" height="65"
+            fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+      <g fill="#e6e6e6" stroke="#000000" stroke-width="0.8">
+        <rect x="115" y="0" width="40" height="12" />
+        <rect x="115" y="20" width="40" height="12" />
+      </g>
+      <g fill="#000000" font-family="sans-serif" font-size="8" text-anchor="end">
+        <text id="temperature_present" x="150" y="9">20.0°C</text>
+        <text id="temperature_target" x="150" y="29">20.0°C</text>
+      </g>
+      <g fill="none" stroke="#000000" stroke-width="0.7">
+        <g class="heat-step" data-change="10" role="button" tabindex="0"
+           aria-label="10 degrees warmer">
+          <rect x="116" y="35" width="8" height="8" fill="#ffffff" stroke-width="0.8" />
+          <path d="m 117,39.5 3,-3 3,3" />
+          <path d="m 117,41.5 3,-3 3,3" />
+          <rect class="hit-area" x="115" y="33" width="10" height="16" stroke="none" />
+        </g>
+        <g class="heat-step" data-change="1" role="button" tabindex="0"
+           aria-label="1 degree warmer">
+          <rect x="126" y="35" width="8" height="8" fill="#ffffff" stroke-width="0.8" />
+          <path d="m 127,40.5 3,-3 3,3" />
+          <rect class="hit-area" x="125" y="33" width="10" height="16" stroke="none" />
+        </g>
+        <g class="heat-step" data-change="-1" role="button" tabindex="0"
+           aria-label="1 degree colder">
+          <rect x="136" y="35" width="8" height="8" fill="#ffffff" stroke-width="0.8" />
+          <path d="m 137,37.5 3,3 3,-3" />
+          <rect class="hit-area" x="135" y="33" width="10" height="16" stroke="none" />
+        </g>
+        <g class="heat-step" data-change="-10" role="button" tabindex="0"
+           aria-label="10 degrees colder">
+          <rect x="146" y="35" width="8" height="8" fill="#ffffff" stroke-width="0.8" />
+          <path d="m 147,36.5 3,3 3,-3" />
+          <path d="m 147,38.5 3,3 3,-3" />
+          <rect class="hit-area" x="145" y="33" width="10" height="16" stroke="none" />
+        </g>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="1.2">
+        <circle cx="98" cy="22" r="1.2" />
+        <circle cx="98" cy="38" r="1.2" />
+      </g>
+      <g fill="none" stroke="#000000" stroke-width="0.8">
+        <path d="M 98,22 H 62 V 5 h -25 -1" />
+        <path d="M 98,38 H 62 V 125 H 35" />
+      </g>
+      <path id="heating_coil" fill="none" stroke="#000000" stroke-width="1.2"
+            stroke-linecap="round" d="
+        m 36,5 h -9 l 10,6 -10,6 10,6 -10,6 10,6 -10,6 10,6 -10,6 10,6 -10,6 10,6
+        -10,6 10,6 -10,6 10,6 -10,6 10,6 -10,6 10,6 -10,6 h 9" />
+    </g>
+  </g>
+
+
+  <!-- ===== Control box: small, in the free corner above the left bottle ===== -->
+  <g id="control_box" inkscape:groupmode="layer" inkscape:label="Control box"
+     transform="translate(-188.5 -46)" fill="#222222"
+     font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+
+    <rect class="frame" width="80" height="66" rx="3" />
+
+    <!-- Language: a drop-down list (group "language_list"), preselected from the browser
+         settings; each language with its own name -->
+    <g id="language_choice" class="dropdown" role="button" tabindex="0"
+       aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <rect x="4" y="4" width="72" height="12" rx="1.5" />
+      <text id="language_current" x="8" y="12.1" lang="en" data-max-width="56">English</text>
+      <path d="M 67.5 8.8 l 2.2 2.6 l 2.2 -2.6" />
+    </g>
+
+    <!-- The gas in the bottle on the right: exactly one is chosen -->
+    <g id="gas_choice" role="radiogroup" aria-label="Gas on the right">
+      <g class="option" role="radio" tabindex="0" data-gas="oxygen" aria-checked="true">
+        <rect x="4" y="19" width="36" height="12" />
+        <text x="22" y="27.1" data-max-width="33">Oxygen</text>
+      </g>
+      <g class="option" role="radio" tabindex="0" data-gas="chlorine" aria-checked="false">
+        <rect x="40" y="19" width="36" height="12" />
+        <text x="58" y="27.1" data-max-width="33">Chlorine</text>
+      </g>
+    </g>
+
+    <!-- The liquid in tube and basin: exactly one is chosen -->
+    <g id="liquid_choice" role="radiogroup" aria-label="Liquid">
+      <g class="option" role="radio" tabindex="0" data-liquid="water" aria-checked="true">
+        <rect x="4" y="34" width="36" height="12" />
+        <text x="22" y="42.1" data-max-width="33">Water</text>
+      </g>
+      <g class="option" role="radio" tabindex="0" data-liquid="mercury" aria-checked="false">
+        <rect x="40" y="34" width="36" height="12" />
+        <text x="58" y="42.1" data-max-width="33">Mercury</text>
+      </g>
+    </g>
+
+    <!-- Playback: exactly one state is active; the experiment runs from the start -->
+    <g id="playback" role="group" aria-label="Playback">
+      <g class="symbol" role="button" tabindex="0" data-state="play"
+         aria-pressed="true" aria-label="Start">
+        <rect x="4" y="49" width="16" height="13" rx="2" />
+        <path d="M 9.6 52 v 7 l 6 -3.5 Z" />
+      </g>
+      <g class="symbol" role="button" tabindex="0" data-state="pause"
+         aria-pressed="false" aria-label="Pause">
+        <rect x="22" y="49" width="16" height="13" rx="2" />
+        <path d="M 27.3 52.2 h 2 v 6.6 h -2 Z M 30.7 52.2 h 2 v 6.6 h -2 Z" />
+      </g>
+      <g class="symbol" role="button" tabindex="0" data-state="stop"
+         aria-pressed="false" aria-label="Stop, empty the tube">
+        <rect x="40" y="49" width="16" height="13" rx="2" />
+        <path d="M 45 52.5 h 6 v 6 h -6 Z" />
+      </g>
+    </g>
+
+    <!-- Reset everything, after confirmation (group "confirm") -->
+    <g id="reset" class="symbol" role="button" tabindex="0" aria-label="Reset everything">
+      <rect x="60" y="49" width="16" height="13" rx="2" />
+      <path class="arrow" d="M 70.6 54.5 A 2.95 2.95 0 1 1 68 53" />
+      <path d="M 67.6 51.4 L 69.8 53 L 67.6 54.6 Z" />
+    </g>
+
+    <!-- The languages to choose from: below the field, over everything else, open only
+         while choosing. A new language needs an entry here, in LANGUAGES and in
+         TRANSLATIONS. -->
+    <g id="language_list" role="listbox" aria-label="Language" display="none">
+      <g class="language" role="option" tabindex="-1" lang="de"
+         data-language="de" aria-selected="false">
+        <rect x="4" y="16" width="72" height="12" />
+        <text x="8" y="24.1" data-max-width="64">Deutsch</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="en"
+         data-language="en" aria-selected="true">
+        <rect x="4" y="28" width="72" height="12" />
+        <text x="8" y="36.1" data-max-width="64">English</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="es"
+         data-language="es" aria-selected="false">
+        <rect x="4" y="40" width="72" height="12" />
+        <text x="8" y="48.1" data-max-width="64">Español</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="fr"
+         data-language="fr" aria-selected="false">
+        <rect x="4" y="52" width="72" height="12" />
+        <text x="8" y="60.1" data-max-width="64">Français</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="zh-Hans"
+         data-language="zh" aria-selected="false">
+        <rect x="4" y="64" width="72" height="12" />
+        <text x="8" y="72.1" data-max-width="64">中文</text>
+      </g>
+    </g>
+  </g>
+
+
+  <!-- ===== Confirmation before resetting: hidden at first, browser only ===== -->
+  <g id="confirm" display="none" role="dialog" aria-modal="true"
+     aria-labelledby="confirm_question" aria-describedby="confirm_text"
+     font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" fill="#222222"
+     text-anchor="middle">
+    <rect class="backdrop" x="-200" y="-130" width="420" height="390" />
+    <g id="confirm_box" transform="translate(7.5 100)">
+      <rect class="dialog-box" x="-105" y="-40" width="210" height="80" rx="5" />
+      <text id="confirm_question" x="0" y="-18" font-size="11" font-weight="bold"
+            data-max-width="194">Reset everything?</text>
+      <text id="confirm_text" x="0" y="-4" font-size="6.8" fill="#55636b"
+            data-max-width="194">Gases, temperature and settings return to the start.</text>
+      <g id="confirm_no" class="answer" role="button" tabindex="0">
+        <rect x="-82" y="10" width="76" height="18" rx="3" />
+        <text x="-44" y="21.8" data-max-width="70">Cancel</text>
+      </g>
+      <g id="confirm_yes" class="answer primary" role="button" tabindex="0">
+        <rect x="6" y="10" width="76" height="18" rx="3" />
+        <text x="44" y="21.8" data-max-width="70">Reset</text>
+      </g>
+    </g>
+  </g>
+
+
+  <!-- ===== Script: makes the apparatus and the control box work in the browser ===== -->
+  <script><![CDATA[
+    // This program makes the drawing work: gas flows through the taps, bubbles rise, a spark
+    // ignites the gases. The file code_introduction.md explains how it works, with things
+    // to try out.
+    //
+    // Words in the names and comments:
+    //   step      one step of the calculation, 40 ms long (STEP_TIME)
+    //   volume    amount of a gas in ml, as measured at 20 °C
+    //   column    all the gas at the top of the tube, above the liquid
+    //   tap       valve of a gas bottle or at the top of the tube
+    //   steam     water as a gas, only above 100 °C
+    //
+    // The braces around everything keep the names of this program to itself.
+    {
+      /** The element of the drawing with this id. */
+      const byId = (id) => document.getElementById(id);
+
+
+      // ----- Gases: how they differ -----
+
+      // The program treats both gases alike. What a gas does depends only on its type:
+      //   bottle              color of the bottle
+      //   element             letters on the bottle; the 2 is in the drawing, because all
+      //                       these gases have molecules of two atoms
+      //   labelColor          color of the letters, easy to read on the bottle
+      //   color               color in the tube, as red, green and blue from 0 to 255
+      //   hydrogenPerVolume   volumes of hydrogen that react with one volume of this gas
+      //   formsWater          true: the reaction gives water, as much steam as hydrogen;
+      //                       false: the product dissolves in the liquid at once
+      const GAS_TYPES = {
+        hydrogen: {
+          bottle: '#ff0000',
+          element: 'H',
+          labelColor: '#ffffff',
+          color: [255, 255, 255],     // drawn in white, like oxygen
+        },
+        oxygen: {
+          bottle: '#0000ff',
+          element: 'O',
+          labelColor: '#ffffff',
+          color: [255, 255, 255],     // colorless; white, so that it can be seen
+          hydrogenPerVolume: 2,
+          formsWater: true,
+        },
+        chlorine: {
+          bottle: '#00cc00',
+          element: 'Cl',
+          labelColor: '#000000',
+          color: [230, 255, 204],     // pale yellow-green
+          hydrogenPerVolume: 1,
+          formsWater: false,
+        },
+      };
+
+      /** A gas with its bottle. outlet is the place where its bubbles leave the pipe;
+          direction 1 means that they first drift to the right, -1 to the left. */
+      function createGas(type, outlet) {
+        return {
+          type,                       // a name from GAS_TYPES
+          outlet,
+          tapOpen: false,
+          inPipe: 0,                  // ml that have left the bottle but not yet the pipe
+          volume: 0,                  // ml in the gas column
+        };
+      }
+
+      const gasLeft = createGas('hydrogen', { x: 5, y: 207.5, direction: 1 });
+      const gasRight = createGas('oxygen', { x: 8.8, y: 208.7, direction: -1 });
+
+
+      // ----- Calculation: what happens in one step -----
+
+      // This section works only with numbers; the section "Drawing" shows the result.
+
+      const STEP_TIME = 40;           // ms that a step lasts, in real time
+      const TUBE_VOLUME = 20;         // ml that fit into the tube
+      const UNITS_PER_ML = 10;        // 1 ml is 10 units high in the drawing
+      const ROOM_TEMPERATURE = 20;    // °C
+      const ZERO_CELSIUS = 273;       // 0 °C is 273 K above absolute zero
+      const BOILING_POINT = 100;      // °C, of water
+
+      const FLOW = 0.01;              // ml per step out of an open bottle
+      const DRAIN = 0.04;             // ml per step through the open tap at the top
+      const SMALLEST_BUBBLE = 0.05;   // ml; chance makes a bubble up to
+      const BUBBLE_SPREAD = 0.1;      // ... 0.1 ml larger
+
+      const RISE = 1.3;               // units that a bubble rises per step, by chance up to
+      const RISE_SPREAD = 0.4;        // ... 0.4 more
+      const DRIFT = 0.4;              // units to the side per step at most
+      const TURN_CHANCE = 0.05;       // how often a bubble turns to the other side
+      const LEFT_LIMIT = 3;           // bubbles stay between these two places (x)
+      const RIGHT_LIMIT = 12;
+
+      const LEAST_HYDROGEN = 0.3;     // ml: with less to react, nothing happens
+      const SPARK_STEPS = 5;          // steps that the spark can be seen
+      const LARGEST_FLAME = 21;       // ml: the flame fills the whole tube
+      const FLAME_SHRINKS = 5;        // ... and becomes this much smaller per step
+
+      let bubbles = [];               // { gas, volume, x, y, direction }
+      let topTapOpen = false;
+      let ignitionWaits = false;      // the button was pressed, the next step ignites
+      let sparkSteps = 0;             // steps that the spark will still be seen
+      let flame = 0;                  // ml that the flame fills, 0: there is none
+      let bangWaits = false;          // an explosion that has not been shown yet
+
+      let liquid = 'water';           // 'water' or 'mercury'; only mercury can be heated
+      let water = 0;                  // ml of steam that the water in the tube can become
+      let temperature = ROOM_TEMPERATURE;             // °C in the tube
+      let targetTemperature = ROOM_TEMPERATURE;       // °C set at the heating
+      let temperatureChange = 0;      // °C per control interval
+      let heatingOn = false;
+      let stepsSinceControl = 0;
+
+      /** Steam in ml: below the boiling point all the water is liquid and takes up hardly
+          any space. */
+      function steamVolume() {
+        return temperature > BOILING_POINT ? water : 0;
+      }
+
+      /** Volume of the gas column in ml at the present temperature. A gas expands when it
+          gets warmer: its volume grows with the temperature above absolute zero. */
+      function columnVolume() {
+        const atRoomTemperature = gasLeft.volume + gasRight.volume + steamVolume();
+        return atRoomTemperature * (ZERO_CELSIUS + temperature)
+          / (ZERO_CELSIUS + ROOM_TEMPERATURE);
+      }
+
+      /** Multiplies the amount of everything in the gas column by the same number. */
+      function scaleColumn(factor) {
+        gasLeft.volume *= factor;
+        gasRight.volume *= factor;
+        if (steamVolume() > 0) water *= factor;
+      }
+
+      /** Gas that no longer fits into the tube escapes at its lower end, for example when a
+          full tube is heated. */
+      function letExcessEscape() {
+        const column = columnVolume();
+        if (column > TUBE_VOLUME) scaleColumn(TUBE_VOLUME / column);
+      }
+
+      /** Gas flows out of an open bottle. When enough has gathered in the pipe, it leaves
+          as a bubble; chance decides how large the bubble becomes. */
+      function letGasIn(gas) {
+        if (gas.tapOpen) gas.inPipe += FLOW;
+        if (gas.inPipe > SMALLEST_BUBBLE + Math.random() * BUBBLE_SPREAD) {
+          const { x, y, direction } = gas.outlet;
+          bubbles.push({ gas, volume: gas.inPipe, x, y, direction });
+          gas.inPipe = 0;
+        }
+      }
+
+      /** Each bubble rises and drifts to one side. Where the gas column begins, its gas
+          joins the column, if there is still room. */
+      function moveBubbles() {
+        bubbles = bubbles.filter((bubble) => {
+          bubble.y -= RISE + Math.random() * RISE_SPREAD;
+          if (Math.random() < TURN_CHANCE) bubble.direction = -bubble.direction;
+          if (bubble.x < LEFT_LIMIT) bubble.direction = 1;
+          if (bubble.x > RIGHT_LIMIT) bubble.direction = -1;
+          bubble.x += bubble.direction * Math.random() * DRIFT;
+
+          const arrived = bubble.y < columnVolume() * UNITS_PER_ML;
+          if (arrived && columnVolume() < TUBE_VOLUME) bubble.gas.volume += bubble.volume;
+          return !arrived;            // the list keeps only the bubbles still on their way
+        });
+      }
+
+      /** Gas leaves through the tap at the top. All gases flow out alike, so each loses the
+          same share. Liquid water stays in the tube. */
+      function letGasOut() {
+        const amount = gasLeft.volume + gasRight.volume + steamVolume();
+        if (amount > 0) scaleColumn(Math.max(1 - DRAIN / amount, 0));
+      }
+
+      /** The spark: the gases react until one of them is used up. */
+      function igniteGases() {
+        sparkSteps = SPARK_STEPS;
+        const { hydrogenPerVolume, formsWater } = GAS_TYPES[gasRight.type];
+        const hydrogen = Math.min(gasLeft.volume, gasRight.volume * hydrogenPerVolume);
+        if (hydrogen <= LEAST_HYDROGEN) return;
+
+        flame = Math.min((gasLeft.volume + gasRight.volume) * UNITS_PER_ML, LARGEST_FLAME);
+        bangWaits = true;
+        gasLeft.volume -= hydrogen;
+        gasRight.volume -= hydrogen / hydrogenPerVolume;
+        if (formsWater) water += hydrogen;
+      }
+
+      const CONTROL_INTERVAL = 7;     // the heating looks at the temperature every 7 steps
+
+      /** The heating works like that of an oven: it switches on when it is too cold and off
+          when it is too warm. So the temperature always swings a little around the target.
+          But without heating the tube does not become colder than the room. */
+      function controlTemperature() {
+        stepsSinceControl += 1;
+        if (stepsSinceControl < CONTROL_INTERVAL) return;
+        stepsSinceControl = 0;
+        if (temperature + 0.1 < targetTemperature) {
+          heatingOn = true;
+          temperatureChange += 0.2;
+          if (temperatureChange < -0.3) temperatureChange += 0.3;
+        }
+        if (temperature - 0.1 > targetTemperature) {
+          heatingOn = false;
+          temperatureChange -= 0.3;
+        }
+        temperatureChange = Math.min(Math.max(temperatureChange, -3), 1.5);
+        temperature += temperatureChange;
+        if (temperature < ROOM_TEMPERATURE) {
+          temperature = ROOM_TEMPERATURE;
+          temperatureChange = 0;
+        }
+      }
+
+      /** One step: everything that happens in 40 ms. */
+      function calculateStep() {
+        flame = Math.max(flame - FLAME_SHRINKS, 0);
+        if (ignitionWaits) igniteGases();
+        ignitionWaits = false;
+
+        if (liquid === 'mercury') controlTemperature();
+        letExcessEscape();
+        letGasIn(gasRight);
+        letGasIn(gasLeft);
+        moveBubbles();
+        if (topTapOpen) letGasOut();
+        if (sparkSteps > 0) sparkSteps -= 1;
+      }
+
+      /** An empty tube, that is, full of liquid: no gas, all taps closed. */
+      function emptyTube() {
+        [gasLeft, gasRight].forEach((gas) => {
+          gas.tapOpen = false;
+          gas.inPipe = 0;
+          gas.volume = 0;
+        });
+        bubbles = [];
+        water = 0;
+        topTapOpen = false;
+        ignitionWaits = false;
+        sparkSteps = 0;
+        flame = 0;
+        bangWaits = false;
+      }
+
+
+      // ----- Drawing: shows what was calculated -----
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const GREY = byId('background').getAttribute('fill');
+      const WHITE = '#ffffff';
+      const FLAME_COLOR = '#ffff00';
+      const FLASH_COLOR = '#ffff99';  // lighter than the flame, so that it can be seen
+      const COIL_COLORS = { on: '#f0aa2d', off: '#000000' };
+      const boom = new Audio('boom.mp3');
+      const circles = new Map();      // bubble: its circle in the drawing
+
+      const toHundredths = (number) => Math.round(number * 100) / 100;
+
+      /** Shows or hides an element, using the display attribute. */
+      function show(element, visible) {
+        if (visible) {
+          element.removeAttribute('display');
+        } else {
+          element.setAttribute('display', 'none');
+        }
+      }
+
+      /** Draws each bubble as a circle and removes the circles of bubbles that have arrived. */
+      function drawBubbles() {
+        circles.forEach((circle, bubble) => {
+          if (bubbles.includes(bubble)) return;
+          circle.remove();
+          circles.delete(bubble);
+        });
+        bubbles.forEach((bubble) => {
+          if (!circles.has(bubble)) {
+            const circle = document.createElementNS(SVG_NS, 'circle');
+            circle.setAttribute('r', toHundredths(1 + bubble.volume * 5));
+            circle.setAttribute('fill', 'rgb(' + GAS_TYPES[bubble.gas.type].color + ')');
+            byId('bubbles').appendChild(circle);
+            circles.set(bubble, circle);
+          }
+          circles.get(bubble).setAttribute('cx', toHundredths(bubble.x));
+          circles.get(bubble).setAttribute('cy', toHundredths(bubble.y));
+        });
+      }
+
+      /** Color of the gas column: the colors of the two gases, mixed by their volumes. */
+      function columnColor() {
+        const total = gasLeft.volume + gasRight.volume;
+        if (total === 0) return WHITE;
+        const shareRight = gasRight.volume / total;
+        const left = GAS_TYPES[gasLeft.type].color;
+        const right = GAS_TYPES[gasRight.type].color;
+        const mixed = left.map((value, part) =>
+          Math.round(value + (right[part] - value) * shareRight));
+        return 'rgb(' + mixed + ')';
+      }
+
+      /** The gas column, or the flame while it is larger than the column. */
+      function drawColumn() {
+        const burning = flame > columnVolume();
+        const height = (burning ? flame : columnVolume()) * UNITS_PER_ML;
+        byId('gas_column').setAttribute('height', toHundredths(height));
+        byId('gas_column').setAttribute('fill', burning ? FLAME_COLOR : columnColor());
+      }
+
+      /** An explosion: a bang, and the whole picture turns yellow until it is drawn the next
+          time. The web page around the drawing does the same. */
+      function drawExplosion() {
+        const color = bangWaits ? FLASH_COLOR : GREY;
+        if (bangWaits) {
+          boom.currentTime = 0;
+          boom.play().catch(() => {});          // a browser may forbid sounds
+        }
+        bangWaits = false;
+        if (byId('background').getAttribute('fill') === color) return;
+        byId('background').setAttribute('fill', color);
+        tellPage({ pageColor: color });
+      }
+
+      /** Turns the handle of a tap: closed it lies across the pipe, open along it. Width and
+          height change places, the center stays. */
+      function drawTap(id, open) {
+        const tap = byId(id);
+        if ((tap.getAttribute('aria-pressed') === 'true') === open) return;
+        tap.setAttribute('aria-pressed', open ? 'true' : 'false');
+        const handle = tap.querySelector('.handle');
+        const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((name) =>
+          Number(handle.getAttribute(name)));
+        handle.setAttribute('x', toHundredths(x + (width - height) / 2));
+        handle.setAttribute('y', toHundredths(y + (height - width) / 2));
+        handle.setAttribute('width', height);
+        handle.setAttribute('height', width);
+      }
+
+      /** A temperature with one decimal place, as the language writes it. */
+      function temperatureText(degrees) {
+        const digits = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
+        return degrees.toLocaleString(LANGUAGES[language].numbers, digits) + '°C';
+      }
+
+      function drawHeating() {
+        byId('temperature_present').textContent = temperatureText(temperature);
+        byId('temperature_target').textContent = temperatureText(targetTemperature);
+        byId('heating_coil').setAttribute('stroke', heatingOn ? COIL_COLORS.on : COIL_COLORS.off);
+      }
+
+      /** Draws everything that can change while the time runs. */
+      function drawApparatus() {
+        drawBubbles();
+        drawColumn();
+        drawExplosion();
+        drawTap('tap_left', gasLeft.tapOpen);
+        drawTap('tap_right', gasRight.tapOpen);
+        drawTap('tap_top', topTapOpen);
+        show(byId('spark'), sparkSteps > 0);
+        drawHeating();
+      }
+
+
+      // ----- Start, pause, stop: the time of the experiment -----
+
+      // While the time runs, the browser calls drawFrame before each new picture (frame),
+      // about 60 times per second. The program calculates as many steps as have become due.
+      // So everything happens equally fast on every computer.
+
+      const LONGEST_GAP = 200;        // ms: after a pause of the browser the time goes on here
+      let playState = 'stop';         // 'play', 'pause' or 'stop'
+      let lastFrameTime = null;       // real time of the previous frame in ms
+      let requestedFrame = null;      // id of the frame the browser will call next
+      let dueTime = 0;                // ms that have passed but are not yet calculated
+
+      /** Runs once per frame; now is the real time in ms, given by the browser. */
+      function drawFrame(now) {
+        if (lastFrameTime !== null) {
+          dueTime = Math.min(dueTime + now - lastFrameTime, LONGEST_GAP);
+          if (dueTime >= STEP_TIME) {
+            while (dueTime >= STEP_TIME) {
+              calculateStep();
+              dueTime -= STEP_TIME;
+            }
+            drawApparatus();
+          }
+        }
+        lastFrameTime = now;
+        requestedFrame = requestAnimationFrame(drawFrame);
+      }
+
+      /** Switches between 'play', 'pause' and 'stop'. Stop ends the experiment: the tube is
+          empty and the taps are closed, but the settings stay. */
+      function setPlayState(newState) {
+        if (newState === 'pause' && playState === 'stop') return;
+        if (newState === playState && newState !== 'stop') return;
+        playState = newState;
+
+        cancelAnimationFrame(requestedFrame);
+        lastFrameTime = null;
+        if (newState === 'play') requestedFrame = requestAnimationFrame(drawFrame);
+        if (newState === 'stop') {
+          dueTime = 0;
+          emptyTube();
+        }
+        drawApparatus();
+        document.querySelectorAll('#playback .symbol').forEach((symbol) => {
+          symbol.setAttribute('aria-pressed',
+            symbol.dataset.state === newState ? 'true' : 'false');
+        });
+      }
+
+
+      // ----- Operation with mouse, finger and keyboard -----
+
+      /** Makes elements of the drawing work like buttons: a click, the Enter key or the
+          space bar calls action(element). The selector says which elements. */
+      function makeOperable(selector, action) {
+        document.querySelectorAll(selector).forEach((element) => {
+          element.addEventListener('click', () => action(element));
+          element.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              action(element);
+            }
+          });
+        });
+      }
+
+      /** Opens or closes the tap of a gas bottle. While the time stands still, it only
+          turns; the gas flows as soon as the time runs. */
+      function toggleTap(gas) {
+        gas.tapOpen = !gas.tapOpen;
+        drawApparatus();
+      }
+
+      const LOWEST_TARGET = 20;       // °C
+      const HIGHEST_TARGET = 350;     // °C, just below the boiling point of mercury
+
+      /** Changes the temperature that is set at the heating. */
+      function changeTarget(degrees) {
+        const changed = targetTemperature + degrees;
+        targetTemperature = Math.min(Math.max(changed, LOWEST_TARGET), HIGHEST_TARGET);
+        drawHeating();
+      }
+
+      makeOperable('#tap_left', () => toggleTap(gasLeft));
+      makeOperable('#tap_right', () => toggleTap(gasRight));
+      makeOperable('#tap_top', () => {
+        topTapOpen = !topTapOpen;
+        drawApparatus();
+      });
+      makeOperable('#ignite', () => {
+        ignitionWaits = true;         // while the time stands still, the spark waits
+      });
+      makeOperable('.heat-step', (button) => changeTarget(Number(button.dataset.change)));
+      // A second click on pause lets the experiment go on, just like start
+      makeOperable('#playback .symbol', (symbol) => {
+        const state = symbol.dataset.state;
+        const goesOn = state === 'pause' && playState === 'pause';
+        setPlayState(goesOn ? 'play' : state);
+      });
+
+
+      // ----- Control box: gas and liquid -----
+
+      /** Marks the chosen option of a group and makes one that is not possible pale. */
+      function drawOptions(selector, isChosen, isPossible) {
+        document.querySelectorAll(selector).forEach((option) => {
+          option.setAttribute('aria-checked', isChosen(option) ? 'true' : 'false');
+          option.setAttribute('aria-disabled', isPossible(option) ? 'false' : 'true');
+        });
+      }
+
+      // Chlorine attacks mercury, so this combination cannot be chosen
+      const mercuryIsPossible = () => gasRight.type !== 'chlorine';
+
+      /** Gives a bottle the color and the letters of its gas. */
+      function drawBottle(name, gas) {
+        const { bottle, element, labelColor } = GAS_TYPES[gas.type];
+        byId(name + '_color').setAttribute('fill', bottle);
+        byId(name + '_element').textContent = element;
+        byId(name + '_label').setAttribute('fill', labelColor);
+      }
+
+      /** Shows the parts that belong to the chosen gas and liquid. */
+      function drawChoices() {
+        drawBottle('bottle_left', gasLeft);
+        drawBottle('bottle_right', gasRight);
+        document.querySelectorAll('.water-only').forEach((part) => {
+          show(part, liquid === 'water');
+        });
+        document.querySelectorAll('.mercury-only').forEach((part) => {
+          show(part, liquid === 'mercury');
+        });
+        drawOptions('#gas_choice .option', (option) => option.dataset.gas === gasRight.type,
+          () => true);
+        drawOptions('#liquid_choice .option', (option) => option.dataset.liquid === liquid,
+          (option) => option.dataset.liquid === 'water' || mercuryIsPossible());
+        drawApparatus();
+      }
+
+      /** Sets up the apparatus with this gas on the right and this liquid: it is empty and
+          at room temperature. */
+      function setUp(gasType, liquidName) {
+        gasRight.type = gasType;
+        liquid = liquidName;
+        temperature = ROOM_TEMPERATURE;
+        targetTemperature = ROOM_TEMPERATURE;
+        temperatureChange = 0;
+        heatingOn = false;
+        emptyTube();
+        drawChoices();
+      }
+
+      function chooseGas(type) {
+        if (type === gasRight.type) return;
+        setUp(type, type === 'chlorine' ? 'water' : liquid);
+      }
+
+      function chooseLiquid(name) {
+        if (name === liquid || (name === 'mercury' && !mercuryIsPossible())) return;
+        setUp(gasRight.type, name);
+      }
+
+      makeOperable('#gas_choice .option', (option) => chooseGas(option.dataset.gas));
+      makeOperable('#liquid_choice .option', (option) => chooseLiquid(option.dataset.liquid));
+
+
+      // ----- Reset: after confirmation everything as on loading, only the language stays -----
+
+      // Confirmation inside the picture instead of confirm(): Chrome blocks confirm() in
+      // embedded documents of another origin, and that is what the SVG is under file://.
+      const confirmDialog = byId('confirm');
+      let previousFocus = null;       // gets the focus back after the confirmation
+
+      /** Sets everything back to the state on loading; only the language stays. */
+      function resetAll() {
+        setUp('oxygen', 'water');
+        setPlayState('play');
+      }
+
+      const confirmIsOpen = () => confirmDialog.getAttribute('display') !== 'none';
+
+      function openConfirm() {
+        previousFocus = document.activeElement;
+        show(confirmDialog, true);
+        confirmDialog.querySelectorAll('[data-max-width]').forEach(fitText);
+        byId('confirm_no').focus();
+      }
+
+      /** Closes the dialog; after "yes" it resets everything. */
+      function closeConfirm(yes) {
+        show(confirmDialog, false);
+        if (yes) resetAll();
+        if (previousFocus) previousFocus.focus();
+      }
+
+      makeOperable('#reset', openConfirm);
+      makeOperable('#confirm_yes', () => closeConfirm(true));
+      makeOperable('#confirm_no', () => closeConfirm(false));
+      confirmDialog.querySelector('.backdrop')
+        .addEventListener('click', () => closeConfirm(false));
+
+      // Escape cancels, Tab only switches between the two buttons
+      document.addEventListener('keydown', (event) => {
+        if (!confirmIsOpen()) return;
+        if (event.key === 'Escape') {
+          closeConfirm(false);
+        } else if (event.key === 'Tab') {
+          event.preventDefault();
+          const yes = byId('confirm_yes');
+          const no = byId('confirm_no');
+          if (document.activeElement === yes) {
+            no.focus();
+          } else {
+            yes.focus();
+          }
+        }
+      });
+
+
+      // ----- Layout: in a narrow window, for example on a phone, a larger control box -----
+
+      const LAYOUTS = {
+        normal: {                     // in the free corner above the left bottle
+          viewBox: '-192.5 -50 400 300',
+          controlBox: 'translate(-188.5 -46)',
+          dialog: 'translate(7.5 100)',
+        },
+        narrow: {                     // twice as large, so the picture begins higher
+          viewBox: '-192.5 -128 400 378',
+          controlBox: 'translate(-188.5 -124) scale(2)',
+          dialog: 'translate(7.5 61) scale(1.7)',
+        },
+      };
+
+      /** Chooses the layout by the shape that base.css gives to the drawing: 400 to 300, or
+          400 to 378 in a narrow window. */
+      function chooseLayout() {
+        const isNarrow = window.innerWidth < window.innerHeight * 1.2;
+        const layout = isNarrow ? LAYOUTS.narrow : LAYOUTS.normal;
+        document.documentElement.setAttribute('viewBox', layout.viewBox);
+        byId('control_box').setAttribute('transform', layout.controlBox);
+        byId('confirm_box').setAttribute('transform', layout.dialog);
+      }
+
+      window.addEventListener('resize', chooseLayout);
+
+
+      // ----- Control box: the language as a drop-down list -----
+
+      const languageField = byId('language_choice');
+      const languageList = byId('language_list');
+      const languageEntries = Array.from(languageList.querySelectorAll('.language'));
+
+      const languageListIsOpen = () => languageList.getAttribute('display') !== 'none';
+
+      /** Opens the list below the field; the focus goes to the chosen language. */
+      function openLanguageList() {
+        show(languageList, true);
+        languageField.setAttribute('aria-expanded', 'true');
+        languageList.querySelectorAll('[data-max-width]').forEach(fitText);
+        languageEntries.find((entry) => entry.dataset.language === language).focus();
+      }
+
+      /** Closes the list; if the focus was in it, it goes back to the field. */
+      function closeLanguageList() {
+        const focusWasInList = languageList.contains(document.activeElement);
+        show(languageList, false);
+        languageField.setAttribute('aria-expanded', 'false');
+        if (focusWasInList) languageField.focus();
+      }
+
+      makeOperable('#language_choice', () => {
+        if (languageListIsOpen()) {
+          closeLanguageList();
+        } else {
+          openLanguageList();
+        }
+      });
+      languageField.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        openLanguageList();
+      });
+      makeOperable('#language_list .language', (entry) => {
+        chooseLanguage(entry.dataset.language);
+        closeLanguageList();
+      });
+
+      // In the open list the arrow keys move, Escape and Tab close it
+      const LIST_KEYS = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity };
+      languageList.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' || event.key === 'Tab') {
+          event.preventDefault();
+          closeLanguageList();
+          return;
+        }
+        if (!(event.key in LIST_KEYS)) return;
+        event.preventDefault();
+        const position = languageEntries.indexOf(document.activeElement) + LIST_KEYS[event.key];
+        const last = languageEntries.length - 1;
+        languageEntries[Math.min(Math.max(position, 0), last)].focus();
+      });
+
+      // A click anywhere else closes the list
+      document.addEventListener('pointerdown', (event) => {
+        if (!languageListIsOpen()) return;
+        if (languageList.contains(event.target) || languageField.contains(event.target)) return;
+        closeLanguageList();
+      });
+
+
+      // ----- Languages: English is in the drawing, the others are here -----
+
+      const LANGUAGES = {             // lang: for screen readers and fonts, numbers: format
+        de: { lang: 'de', numbers: 'de-DE' },
+        en: { lang: 'en', numbers: 'en-GB' },
+        es: { lang: 'es', numbers: 'es-ES' },
+        fr: { lang: 'fr', numbers: 'fr-FR' },
+        zh: { lang: 'zh-Hans', numbers: 'zh-CN' },
+      };
+      const FALLBACK_LANGUAGE = 'en'; // if the browser names none of these languages
+
+      // The key is the English text
+      const TRANSLATIONS = {
+        de: {
+          // Web page
+          'Eudiometer': 'Eudiometer',
+          'Background': 'Hintergrund',
+          'Tutorial': 'Tutorial',
+          'Legal notice': 'Impressum',
+          'Privacy': 'Datenschutz',
+          // Control box
+          'Language': 'Sprache',
+          'Gas on the right': 'Gas rechts',
+          'Oxygen': 'Sauerstoff',
+          'Chlorine': 'Chlor',
+          'Liquid': 'Flüssigkeit',
+          'Water': 'Wasser',
+          'Mercury': 'Quecksilber',
+          'Playback': 'Wiedergabe',
+          'Start': 'Start',
+          'Pause': 'Pause',
+          'Stop, empty the tube': 'Stop, Rohr leeren',
+          'Reset everything': 'Alles zurücksetzen',
+          // Question before resetting
+          'Reset everything?': 'Alles zurücksetzen?',
+          'Gases, temperature and settings return to the start.':
+            'Gase, Temperatur und Einstellungen kehren an den Anfang zurück.',
+          'Cancel': 'Abbrechen',
+          'Reset': 'Zurücksetzen',
+          // Apparatus
+          'Tap at the top: lets the gas out': 'Hahn oben: lässt das Gas heraus',
+          'Ignite the gases': 'Gase zünden',
+          'Tap of the gas bottle on the left': 'Hahn der linken Gasflasche',
+          'Tap of the gas bottle on the right': 'Hahn der rechten Gasflasche',
+          '10 degrees warmer': '10 Grad wärmer',
+          '1 degree warmer': '1 Grad wärmer',
+          '1 degree colder': '1 Grad kälter',
+          '10 degrees colder': '10 Grad kälter',
+        },
+        es: {
+          'Eudiometer': 'Eudiómetro',
+          'Background': 'Fundamentos',
+          'Tutorial': 'Tutorial',
+          'Legal notice': 'Aviso legal',
+          'Privacy': 'Privacidad',
+          'Language': 'Idioma',
+          'Gas on the right': 'Gas de la derecha',
+          'Oxygen': 'Oxígeno',
+          'Chlorine': 'Cloro',
+          'Liquid': 'Líquido',
+          'Water': 'Agua',
+          'Mercury': 'Mercurio',
+          'Playback': 'Reproducción',
+          'Start': 'Iniciar',
+          'Pause': 'Pausa',
+          'Stop, empty the tube': 'Detener y vaciar el tubo',
+          'Reset everything': 'Restablecer todo',
+          'Reset everything?': '¿Restablecer todo?',
+          'Gases, temperature and settings return to the start.':
+            'Los gases, la temperatura y los ajustes vuelven al inicio.',
+          'Cancel': 'Cancelar',
+          'Reset': 'Restablecer',
+          'Tap at the top: lets the gas out': 'Llave superior: deja salir el gas',
+          'Ignite the gases': 'Encender los gases',
+          'Tap of the gas bottle on the left': 'Llave de la botella de gas de la izquierda',
+          'Tap of the gas bottle on the right': 'Llave de la botella de gas de la derecha',
+          '10 degrees warmer': '10 grados más',
+          '1 degree warmer': '1 grado más',
+          '1 degree colder': '1 grado menos',
+          '10 degrees colder': '10 grados menos',
+        },
+        fr: {
+          'Eudiometer': 'Eudiomètre',
+          'Background': 'Contexte',
+          'Tutorial': 'Tutoriel',
+          'Legal notice': 'Mentions légales',
+          'Privacy': 'Confidentialité',
+          'Language': 'Langue',
+          'Gas on the right': 'Gaz de droite',
+          'Oxygen': 'Oxygène',
+          'Chlorine': 'Chlore',
+          'Liquid': 'Liquide',
+          'Water': 'Eau',
+          'Mercury': 'Mercure',
+          'Playback': 'Lecture',
+          'Start': 'Démarrer',
+          'Pause': 'Pause',
+          'Stop, empty the tube': 'Arrêter et vider le tube',
+          'Reset everything': 'Tout réinitialiser',
+          'Reset everything?': 'Tout réinitialiser\u00a0?',
+          'Gases, temperature and settings return to the start.':
+            'Les gaz, la température et les réglages reviennent au départ.',
+          'Cancel': 'Annuler',
+          'Reset': 'Réinitialiser',
+          'Tap at the top: lets the gas out': 'Robinet du haut\u00a0: laisse sortir le gaz',
+          'Ignite the gases': 'Enflammer les gaz',
+          'Tap of the gas bottle on the left': 'Robinet de la bouteille de gaz de gauche',
+          'Tap of the gas bottle on the right': 'Robinet de la bouteille de gaz de droite',
+          '10 degrees warmer': '10 degrés de plus',
+          '1 degree warmer': '1 degré de plus',
+          '1 degree colder': '1 degré de moins',
+          '10 degrees colder': '10 degrés de moins',
+        },
+        zh: {
+          'Eudiometer': '量气管',
+          'Background': '背景知识',
+          'Tutorial': '教程',
+          'Legal notice': '法律信息',
+          'Privacy': '隐私政策',
+          'Language': '语言',
+          'Gas on the right': '右侧气体',
+          'Oxygen': '氧气',
+          'Chlorine': '氯气',
+          'Liquid': '液体',
+          'Water': '水',
+          'Mercury': '汞',
+          'Playback': '播放',
+          'Start': '开始',
+          'Pause': '暂停',
+          'Stop, empty the tube': '停止并排空量气管',
+          'Reset everything': '全部重置',
+          'Reset everything?': '全部重置？',
+          'Gases, temperature and settings return to the start.':
+            '气体、温度和设置都恢复到初始状态。',
+          'Cancel': '取消',
+          'Reset': '重置',
+          'Tap at the top: lets the gas out': '顶部阀门：放出气体',
+          'Ignite the gases': '点燃气体',
+          'Tap of the gas bottle on the left': '左侧气瓶的阀门',
+          'Tap of the gas bottle on the right': '右侧气瓶的阀门',
+          '10 degrees warmer': '升高 10 度',
+          '1 degree warmer': '升高 1 度',
+          '1 degree colder': '降低 1 度',
+          '10 degrees colder': '降低 10 度',
+        },
+      };
+
+      // Description of the drawing for screen readers (desc)
+      const DESCRIPTIONS = {
+        de: 'Ein Glasrohr mit Skala steht mit der Öffnung nach unten in einer Wanne mit '
+          + 'Flüssigkeit und ist damit gefüllt. Links steht eine Flasche mit Wasserstoff, '
+          + 'rechts eine mit Sauerstoff oder Chlor. Schläuche führen von den Flaschen in das '
+          + 'Rohr. Wird ein Hahn geöffnet, steigen im Rohr Gasblasen auf und verdrängen die '
+          + 'Flüssigkeit nach unten. Ein Funke oben im Rohr zündet die Gase. Ein Hahn ganz '
+          + 'oben lässt das Gas heraus. Mit Quecksilber als Flüssigkeit lässt sich das Rohr '
+          + 'heizen. Oben links steht die Steuerbox.',
+        es: 'Un tubo de vidrio con escala está boca abajo en una cubeta con líquido y lleno '
+          + 'de él. A la izquierda hay una botella con hidrógeno; a la derecha, una con '
+          + 'oxígeno o cloro. Unas mangueras van de las botellas al tubo. Al abrir una llave, '
+          + 'suben burbujas de gas por el tubo y empujan el líquido hacia abajo. Una chispa '
+          + 'en la parte superior del tubo enciende los gases. Una llave superior deja salir '
+          + 'el gas. Con mercurio como líquido, el tubo se puede calentar. Arriba a la '
+          + 'izquierda está el panel de control.',
+        fr: 'Un tube de verre gradué est retourné dans une cuve remplie de liquide et en est '
+          + 'rempli. À gauche se trouve une bouteille d’hydrogène, à droite une bouteille '
+          + 'd’oxygène ou de chlore. Des tuyaux mènent des bouteilles au tube. Quand on ouvre '
+          + 'un robinet, des bulles de gaz montent dans le tube et poussent le liquide vers '
+          + 'le bas. Une étincelle en haut du tube enflamme les gaz. Un robinet tout en haut '
+          + 'laisse sortir le gaz. Avec du mercure comme liquide, on peut chauffer le tube. '
+          + 'En haut à gauche se trouve le boîtier de commande.',
+        zh: '一根带刻度的玻璃管倒立在盛有液体的水槽中，管内充满液体。'
+          + '左侧是氢气瓶，右侧是氧气瓶或氯气瓶。'
+          + '软管从气瓶通入玻璃管。打开阀门时，'
+          + '气泡在管中上升，把液体向下排开。'
+          + '管顶的电火花点燃气体。最上方的阀门放出气体。'
+          + '用汞作液体时，可以给玻璃管加热。'
+          + '左上方是控制面板。',
+      };
+
+      let language = 'en';
+
+      /** Returns an English text in the chosen language. */
+      function translate(english) {
+        if (language === 'en') return english;
+        return TRANSLATIONS[language][english];
+      }
+
+      /** Sets a text smaller if it is wider than data-max-width allows. */
+      function fitText(text) {
+        const allowed = Number(text.dataset.maxWidth);
+        if (!allowed) return;
+        text.style.fontSize = '';
+        const width = text.getComputedTextLength();
+        if (width <= allowed) return;
+        const size = parseFloat(getComputedStyle(text).fontSize);
+        text.style.fontSize = (size * allowed / width).toFixed(2) + 'px';
+      }
+
+      // What gets translated, each with its English text from the drawing. The names of the
+      // languages stay as they are.
+      const textsToTranslate = [];
+      document.querySelectorAll('#control_box text, #confirm text').forEach((element) => {
+        if (element.closest('#language_choice, #language_list')) return;
+        textsToTranslate.push({ element, english: element.textContent });
+      });
+      const labelsToTranslate = [];
+      document.querySelectorAll('[aria-label]').forEach((element) => {
+        labelsToTranslate.push({ element, english: element.getAttribute('aria-label') });
+      });
+      const description = byId('description');
+      const descriptionEnglish = description.textContent;
+
+      /** Sends a message to the web page (index.html) that shows this drawing. */
+      function tellPage(message) {
+        if (window.parent === window) return;    // the drawing was opened on its own
+        window.parent.postMessage(message, '*');
+      }
+
+      /** Shows all texts in the language with this code (de, en, es, fr, zh). */
+      function chooseLanguage(code) {
+        language = code;
+        document.documentElement.setAttribute('lang', LANGUAGES[language].lang);
+        textsToTranslate.forEach(({ element, english }) => {
+          element.textContent = translate(english);
+          fitText(element);
+        });
+        labelsToTranslate.forEach(({ element, english }) => {
+          element.setAttribute('aria-label', translate(english));
+        });
+        description.textContent = language === 'en' ? descriptionEnglish : DESCRIPTIONS[language];
+
+        // The list marks the chosen language, the field shows its name
+        languageEntries.forEach((entry) => {
+          const chosen = entry.dataset.language === language;
+          entry.setAttribute('aria-selected', chosen ? 'true' : 'false');
+          if (!chosen) return;
+          const current = byId('language_current');
+          current.textContent = entry.textContent.trim();
+          current.setAttribute('lang', entry.getAttribute('lang'));
+          fitText(current);
+          languageField.setAttribute('aria-label',
+            translate('Language') + ': ' + current.textContent);
+        });
+        drawHeating();                // decimal comma or point
+        tellPage({
+          lang: LANGUAGES[language].lang,
+          title: translate('Eudiometer'),
+          background: translate('Background'),
+          tutorial: translate('Tutorial'),
+          legalNotice: translate('Legal notice'),
+          privacy: translate('Privacy'),
+        });
+      }
+
+      /** The first language from the browser settings that exists here. */
+      function preferredLanguage() {
+        const wishes = navigator.languages || [navigator.language];
+        for (const wish of wishes) {
+          const code = wish.toLowerCase().split('-')[0];
+          if (code in LANGUAGES) return code;
+        }
+        return FALLBACK_LANGUAGE;
+      }
+
+
+      // ----- Initial state -----
+
+      chooseLayout();
+      drawChoices();
+      chooseLanguage(preferredLanguage());
+      setPlayState('play');
+    }
+  ]]></script>
+
+</svg>
