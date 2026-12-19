@@ -719,7 +719,7 @@
       let water = 0;                  // ml of steam that the water in the tube can become
       let temperature = ROOM_TEMPERATURE;             // °C in the tube
       let targetTemperature = ROOM_TEMPERATURE;       // °C set at the heating
-      let temperatureChange = 0;      // °C per control interval
+      let temperatureChange = 0;      // °C from one look of the heating to the next
       let heatingOn = false;
       let stepsSinceControl = 0;
 
@@ -799,25 +799,37 @@
         if (formsWater) water += hydrogen;
       }
 
-      const CONTROL_INTERVAL = 7;     // the heating looks at the temperature every 7 steps
+      // The heating looks at the temperature from time to time. What it changes is not the
+      // temperature itself but how fast it rises or falls (temperatureChange, in °C from one
+      // look to the next).
+      const CONTROL_INTERVAL = 7;     // steps from one look to the next, 0.28 s
+      const TOLERANCE = 0.1;          // °C: so close to the target nothing is switched
+      const WARMING = 0.2;            // heating on: at every look the tube warms faster
+      const COOLING = 0.3;            // heating off: at every look it cools faster
+      const BRAKE = 0.3;              // heating on while the tube still cools faster than
+                                      // this: the cooling is slowed down by this much more
+      const FASTEST_WARMING = 1.5;    // °C from one look to the next, not more
+      const FASTEST_COOLING = 3;      // ... the same for cooling
 
       /** The heating works like that of an oven: it switches on when it is too cold and off
-          when it is too warm. So the temperature always swings a little around the target.
-          But without heating the tube does not become colder than the room. */
+          when it is too warm. The tube does not react at once, so the temperature always
+          swings a little around the target. But without heating the tube does not become
+          colder than the room. */
       function controlTemperature() {
         stepsSinceControl += 1;
         if (stepsSinceControl < CONTROL_INTERVAL) return;
         stepsSinceControl = 0;
-        if (temperature + 0.1 < targetTemperature) {
+        if (temperature + TOLERANCE < targetTemperature) {
           heatingOn = true;
-          temperatureChange += 0.2;
-          if (temperatureChange < -0.3) temperatureChange += 0.3;
+          temperatureChange += WARMING;
+          if (temperatureChange < -BRAKE) temperatureChange += BRAKE;
         }
-        if (temperature - 0.1 > targetTemperature) {
+        if (temperature - TOLERANCE > targetTemperature) {
           heatingOn = false;
-          temperatureChange -= 0.3;
+          temperatureChange -= COOLING;
         }
-        temperatureChange = Math.min(Math.max(temperatureChange, -3), 1.5);
+        temperatureChange = Math.min(Math.max(temperatureChange, -FASTEST_COOLING),
+          FASTEST_WARMING);
         temperature += temperatureChange;
         if (temperature < ROOM_TEMPERATURE) {
           temperature = ROOM_TEMPERATURE;
@@ -889,6 +901,7 @@
         bubbles.forEach((bubble) => {
           if (!circles.has(bubble)) {
             const circle = document.createElementNS(SVG_NS, 'circle');
+            // Larger bubbles get larger circles, from 1.25 to 1.8 units
             circle.setAttribute('r', toHundredths(1 + bubble.volume * 5));
             circle.setAttribute('fill', 'rgb(' + GAS_TYPES[bubble.gas.type].color + ')');
             byId('bubbles').appendChild(circle);
@@ -954,6 +967,7 @@
         return degrees.toLocaleString(LANGUAGES[language].numbers, digits) + '°C';
       }
 
+      /** The two temperatures, and the coil: orange while the heating is on. */
       function drawHeating() {
         byId('temperature_present').textContent = temperatureText(temperature);
         byId('temperature_target').textContent = temperatureText(targetTemperature);
@@ -1125,11 +1139,13 @@
         drawChoices();
       }
 
+      /** Another gas in the right bottle. Chlorine attacks mercury, so it gets water. */
       function chooseGas(type) {
         if (type === gasRight.type) return;
         setUp(type, type === 'chlorine' ? 'water' : liquid);
       }
 
+      /** Another liquid, if it goes together with the gas. */
       function chooseLiquid(name) {
         if (name === liquid || (name === 'mercury' && !mercuryIsPossible())) return;
         setUp(gasRight.type, name);
@@ -1154,6 +1170,7 @@
 
       const confirmIsOpen = () => confirmDialog.getAttribute('display') !== 'none';
 
+      /** Asks whether to reset everything. The focus is on "Cancel", the safe answer. */
       function openConfirm() {
         previousFocus = document.activeElement;
         show(confirmDialog, true);
@@ -1502,6 +1519,24 @@
         window.parent.postMessage(message, '*');
       }
 
+      /** Tells the page its language, its title and the texts of its links. */
+      function tellTexts() {
+        tellPage({
+          lang: LANGUAGES[language].lang,
+          title: translate('Eudiometer'),
+          background: translate('Background'),
+          tutorial: translate('Tutorial'),
+          legalNotice: translate('Legal notice'),
+          privacy: translate('Privacy'),
+        });
+      }
+
+      // The page asks for them once, in case the drawing was ready first and it has missed them
+      window.addEventListener('message', (event) => {
+        if (window.parent === window || event.source !== window.parent) return;
+        if (event.data && event.data.ask === 'texts') tellTexts();
+      });
+
       /** Shows all texts in the language with this code (de, en, es, fr, zh). */
       function chooseLanguage(code) {
         language = code;
@@ -1528,14 +1563,7 @@
             translate('Language') + ': ' + current.textContent);
         });
         drawHeating();                // decimal comma or point
-        tellPage({
-          lang: LANGUAGES[language].lang,
-          title: translate('Eudiometer'),
-          background: translate('Background'),
-          tutorial: translate('Tutorial'),
-          legalNotice: translate('Legal notice'),
-          privacy: translate('Privacy'),
-        });
+        tellTexts();
       }
 
       /** The first language from the browser settings that exists here. */

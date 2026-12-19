@@ -27,8 +27,9 @@ There is no build step. The SVG and the pages are edited directly.
 
 1. **The script stays in the SVG.** Only then does the page also work on double-click
    (`file://`). Only exception: `index.html` receives language, title, link texts and the color of
-   the page via `postMessage`. Check the sender with `window.frames[0]`, because the
-   `contentWindow` of the `<object>` is `null` in Firefox under `file://`.
+   the page via `postMessage`, and asks for the texts once, in case the drawing was ready first.
+   Check the sender with `window.frames[0]`, because the `contentWindow` of the `<object>` is
+   `null` in Firefox under `file://`.
 2. **Load nothing from other servers, no cookies, no localStorage.** That is what
    `legal/privacy.html` promises. Whoever changes this must adapt the text there.
 3. **The SVG must also look right in Inkscape and LibreOffice.** Therefore no CSS variables, no
